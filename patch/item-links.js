@@ -1,24 +1,8 @@
-/* item-links.js —— 详情页那行信息里加两个胶囊：Bangumi、TMDB
- *
- * 加在哪：`.itemMiscInfo-primary`（「2025  TV-14  ★ 6.9」那一行）的末尾，样式沿用
- *        主题里已有的 `.mediaInfoItem` 胶囊（src/overrides.css），本脚本只管内容与地址。
- *
- * 地址从哪来：
- *   TMDB     —— 网页端详情接口用的是全字段 DtoOptions，`ExternalUrls` 会被 renderLinks()
- *               写成 `.itemExternalLinks a`，主题只是把它 display:none 藏了。所以直接
- *               读那条 <a href>，不用再发请求、不用 token。
- *   Bangumi  —— 这个库里没有 Bangumi provider id（实测 25889 条，0 个），装插件会改媒体库，
- *               所以用 Bangumi 公开接口按「标题 + 年份区间」查一次 subject id，直达条目页：
- *               POST https://api.bgm.tv/v0/search/subjects  （CORS: *，实测 ~500ms）
- *               查不到 / 超时 / 被限流 → 胶囊留在 `bgm.tv/subject_search/<标题>` 搜索页，
- *               不报错、不空白、不挡页面。
- *
- * 不碰服务端数据、不改媒体文件、不写 CSS；只在网页端详情页生效。
- * 由同目录 boot.js 加载；index.html 里只需要一条 boot.js 的标签。
- *
- * 可选配置（在加载本脚本之前写 window.__jfItemLinksConfig）：
- *   debug: true   // 打日志
- *   bgm: false    // 关掉 Bangumi 查询（只留 TMDB 胶囊）
+/* 详情页的 Bangumi / TMDB 链接。番剧匹配可信时默认显示 Bangumi 分数，仅改网页文字。
+ * 在 boot.js 前配置 window.__jfItemLinksConfig：
+ *   bgmRating: false  保留链接和 Jellyfin 原评分
+ *   bgm: false        停止 Bangumi 查询
+ *   debug: true       输出解析到的公开条目号
  */
 (() => {
   'use strict';
@@ -26,10 +10,14 @@
   if (window.__jfItemLinks) return;
   window.__jfItemLinks = true;
 
-  const CFG = Object.assign({ debug: false, bgm: true }, window.__jfItemLinksConfig || {});
+  const CFG = window.__jfItemLinksConfig || (window.__jfItemLinksConfig = {});
+  const bgmEnabled = () => CFG.bgm !== false;
 
   const PILL_CLASS = 'mediaInfoItem mediaInfoItem-link';
   const CACHE_KEY = 'jl.bgm.v1';
+  const SCORE_KEY = 'jl.bgm.rating.v1';
+  const TTL_SCORE = 5 * 864e5;
+  const SUBJECT_API = 'https://api.bgm.tv/v0/subjects/';
   const EXACT_URL = 'https://bgm.tv/subject/';
   const SEARCH_URL = 'https://bgm.tv/subject_search/';
   const API_URL = 'https://api.bgm.tv/v0/search/subjects?limit=6';
@@ -44,7 +32,6 @@
   const TMDB_HOST = /(^|\.)themoviedb\.org$/i;
   const ROUTE = /^#\/details/i;
 
-  // 用户能看到的字都用 \u 转义，避免直接打开 .js 时被当成 GBK 读出乱码
   const TIP = {
     search: '\u5728 Bangumi \u641c\u7d22\u8be5\u756a\u5267', // 在 Bangumi 搜索该番剧
     bgm: '\u5728 Bangumi \u6253\u5f00\u6761\u76ee',          // 在 Bangumi 打开条目
@@ -57,87 +44,160 @@
 
   // ------------------------------------------------------------------ 缓存
 
-  function cacheRead() {
-    try {
-      const raw = localStorage.getItem(CACHE_KEY);
-      const map = raw ? JSON.parse(raw) : {};
-      return map && typeof map === 'object' ? map : {};
-    } catch (e) {
-      return {};
+  // 两组缓存分别计时。浏览器禁止持久存储时，本页内仍可去重。
+  const memory = new Map();
+
+  function cacheRead(name) {
+    if (!memory.has(name)) {
+      let map;
+      try { map = JSON.parse(localStorage.getItem(name)); } catch (e) { /* 隐私模式 */ }
+      memory.set(name, map && typeof map === 'object' && !Array.isArray(map) ? map : {});
     }
+    return memory.get(name);
   }
 
-  function cacheWrite(map) {
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify(map)); } catch (e) { /* 隐私模式写不了就算了 */ }
+  const validId = id => Number.isSafeInteger(id) && id > 0;
+  const validScore = score => Number.isFinite(score) && score > 0 && score <= 10 && +score.toFixed(1) > 0;
+
+  function cacheGet(name, key) {
+    const entry = cacheRead(name)[key];
+    if (!entry || !Number.isFinite(entry.t) || !(entry.id === 0 || validId(entry.id))) return;
+    const ttl = name === SCORE_KEY ? TTL_SCORE : entry.id ? TTL_HIT : TTL_MISS;
+    const age = Date.now() - entry.t;
+    return age >= 0 && age < ttl ? entry : undefined;
   }
 
-  function cacheGet(key) {
-    const entry = cacheRead()[key];
-    if (!entry || typeof entry.t !== 'number') return undefined;
-    return Date.now() - entry.t <= (entry.id ? TTL_HIT : TTL_MISS) ? entry : undefined;
-  }
-
-  function cacheSet(key, id) {
-    const map = cacheRead();
-    map[key] = { id: id || 0, t: Date.now() };
+  function cacheSet(name, key, value) {
+    const map = cacheRead(name);
+    map[key] = { ...value, t: Date.now() };
     const keys = Object.keys(map);
     if (keys.length > MAX_ENTRIES) {
-      keys.sort((a, b) => (map[a].t || 0) - (map[b].t || 0));
-      keys.slice(0, keys.length - MAX_ENTRIES + 50).forEach((k) => delete map[k]);
+      keys.sort((a, b) => (map[a]?.t || 0) - (map[b]?.t || 0));
+      keys.slice(0, keys.length - MAX_ENTRIES + 50).forEach(k => delete map[k]);
     }
-    cacheWrite(map);
+    try { localStorage.setItem(name, JSON.stringify(map)); } catch (e) { /* 只用内存 */ }
   }
 
   // ------------------------------------------------------------------ 查询
 
   let chain = Promise.resolve();
   let lastAt = 0;
+  let retryAt = 0;
   const inflight = new Set();
+  const failed = new Map();
 
-  // 所有查询排成一条队列，相邻两次至少隔 GAP 毫秒
   function enqueue(task) {
     const run = chain.then(async () => {
-      const wait = lastAt + GAP - Date.now();
-      if (wait > 0) await sleep(wait);
+      const deadline = lastAt + GAP;
+      while (Date.now() >= lastAt && Date.now() < deadline) await sleep(deadline - Date.now());
+      if (Date.now() < retryAt) return null;
       lastAt = Date.now();
       return task();
-    }).catch(() => 0);
-    chain = run.then(() => {}, () => {});
+    }).catch(() => null);
+    chain = run;
     return run;
   }
 
-  async function search(title, year, kind) {
-    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
-    const timer = ctl ? setTimeout(() => ctl.abort(), TIMEOUT) : 0;
+  // 只消除排版差异，保留数字、季序、篇名等可能区分作品的内容。
+  function normal(text) {
+    return (typeof text === 'string' ? text : '').normalize('NFKC').toLowerCase()
+      .replace(/[\s·・:：﹣‐‑–—「」『』【】《》"“”'’]/g, '');
+  }
+
+  function anime(page) {
+    const labels = page.querySelectorAll('.itemGenres, .itemTags, .genres, [data-type="Genre"]');
+    for (const label of labels) {
+      const tags = label.textContent.split(/[,，、/:：;；|\n]/);
+      if (tags.some(t => /^(?:anime|animation|动画|動畫|动漫|動漫|アニメ)$/i.test(t.trim()))) return true;
+    }
+    return false;
+  }
+
+  function exactSeries(s, w) {
+    if (s.type !== 2 || !['TV', 'WEB'].includes(s.platform) || !w.year ||
+        typeof s.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s.date) || Number(s.date.slice(0, 4)) !== w.year) return false;
+    const original = normal(s.name);
+    const translated = normal(s.name_cn);
+    const name = normal(w.query);
+    if (!name || (w.original && w.original !== original)) return false;
+    return name === translated || name === original;
+  }
+
+  // 现有胶囊可以沿用平台优先的搜索结果。评分必须唯一命中，即使另一条候选没有分数。
+  function choose(list, w) {
+    const items = list.filter(s => s && validId(s.id) && (!w.directId || s.id === w.directId));
+    const exact = w.kind === 'series' ? items.filter(s => exactSeries(s, w)) : [];
+    const match = exact.length === 1 ? exact[0] : null;
+    const prefer = w.kind === 'movie' ? [PLATFORM_MOVIE] : ['TV', 'WEB'];
+    const hit = match || items.find(s => prefer.includes(s.platform)) || items[0];
+    const score = match?.rating?.score;
+    return { id: hit?.id || 0, score: validScore(score) ? score : 0 };
+  }
+
+  async function search(w) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), TIMEOUT);
     try {
-      const filter = { type: [2] }; // 2 = 动画
-      if (year) filter.air_date = ['>=' + (year - 1) + '-01-01', '<' + (year + 1) + '-12-31'];
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        mode: 'cors',
-        credentials: 'omit',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ keyword: title, filter }),
-        signal: ctl ? ctl.signal : undefined
+      const filter = { type: [2] };
+      if (w.year) filter.air_date = ['>=' + (w.year - 1) + '-01-01', '<' + (w.year + 1) + '-12-31'];
+      // 搜索结果已含 rating.score。有明确的外链时才直接读取该条目。
+      const res = await fetch(w.directId ? SUBJECT_API + w.directId : API_URL, {
+        mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl.signal,
+        ...(w.directId ? { method: 'GET' } : {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ keyword: w.query, filter })
+        })
       });
-      if (!res || !res.ok) {
-        log('search failed', res && res.status, title);
-        return 0;
+      if (!res.ok) {
+        if (res.status === 429) retryAt = Date.now() + 60_000;
+        return null;
       }
       const data = await res.json();
-      const list = (data && Array.isArray(data.data) ? data.data : [])
-        .filter((s) => s && typeof s.id === 'number');
-      if (!list.length) return 0;
-      const prefer = kind === 'movie' ? [PLATFORM_MOVIE] : ['TV', 'WEB'];
-      const hit = list.find((s) => prefer.indexOf(s.platform) >= 0) || list[0];
-      log('search', title, year, '->', hit.id, hit.platform, hit.date);
-      return hit.id || 0;
+      if (ctl.signal.aborted || !data || (!w.directId && !Array.isArray(data.data))) return null;
+      return choose(w.directId ? [data] : data.data, w);
     } catch (e) {
-      log('search error', e && e.message);
-      return 0;
+      return null;
     } finally {
-      if (timer) clearTimeout(timer);
+      clearTimeout(timer);
     }
+  }
+
+  // ------------------------------------------------------------------ 主评分
+
+  let applied, leaving;
+
+  function restoreRating() {
+    if (!applied) return;
+    const { star, node, before, after, title } = applied;
+    if (node.nodeValue === after) node.nodeValue = before;
+    if (title !== null && !star.hasAttribute('title')) star.setAttribute('title', title);
+    applied = null;
+  }
+
+  function displayRating(star, key, rating) {
+    const score = rating?.score;
+    const ready = star && key && validId(rating?.id) && validScore(score);
+    if (applied && ready && applied.key === key && applied.star === star &&
+        star.contains(applied.node) && applied.node.nodeValue === applied.after && applied.score === score) return;
+    restoreRating();
+    if (!ready) return;
+    // 只改分数字符节点，保留星标、事件处理、已有结构和原始精度。
+    const walker = document.createTreeWalker(star, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement.closest('.material-icons, .starIcon, [aria-hidden="true"]')) continue;
+      if (/^\s*(?:10(?:[.,]0+)?|[0-9](?:[.,][0-9]+)?)\s*$/.test(node.nodeValue)) break;
+    }
+    if (!node) return;
+    const before = node.nodeValue;
+    const value = score.toFixed(1);
+    const after = before.replace(before.trim(), value);
+    // 不给替换后的分数添加提示。若站点自带提示，恢复原评分时一并还原。
+    const title = star.getAttribute('title');
+    applied = { star, key, node, before, after, score, title };
+    if (title !== null) star.removeAttribute('title');
+    if (after !== before) node.nodeValue = after;
   }
 
   // ------------------------------------------------------------------ DOM
@@ -149,17 +209,15 @@
     // 旧的留在 DOM 里并加 .hide。所以取「可见且已布局」的最后一个，而不是 getElementById。
     for (let i = list.length - 1; i >= 0; i--) {
       const el = list[i];
-      if (el.classList.contains('hide')) continue;
+      if (el === leaving || el.classList.contains('hide')) continue;
       const rect = el.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) return el;
     }
-    return list[list.length - 1];
+    return null;
   }
 
-  function row$() { const p = page$(); return p ? p.querySelector('.itemMiscInfo-primary') : null; }
-
   function titleOf(page) {
-    const el = page && page.querySelector('.nameContainer .itemName');
+    const el = page && page.querySelector('.nameContainer .itemName:not(.originalTitle)');
     const text = el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
     return Array.from(text).slice(0, MAX_TITLE).join('');
   }
@@ -205,21 +263,19 @@
 
     const out = [];
 
+    const query = titleOf(page);
+    const year = yearOf(page);
+    const original = normal(page.querySelector('.nameContainer .originalTitle')?.textContent);
+    const directId = bgm ? Number(/^\/subject\/(\d+)\/?$/.exec(bgm.url.pathname)?.[1]) : 0;
+    const source = validId(directId) ? 'bgm:' + directId : tmdb?.url.pathname;
+    const info = { key: 'bangumi', query, original, year, source, kind };
     if (bgm) {
-      out.push({ key: 'bangumi', href: bgm.url.href, label: anchorLabel(bgm.a, 'Bangumi'), tip: TIP.bgm, icon: 'open_in_new' });
-    } else if (CFG.bgm && kind && titleOf(page)) {
-      const title = titleOf(page);
-      const year = yearOf(page);
+      out.push({ ...info, href: bgm.url.href, label: anchorLabel(bgm.a, 'Bangumi'), tip: TIP.bgm, icon: 'open_in_new',
+        kind: validId(directId) ? kind || 'series' : '', directId });
+    } else if (bgmEnabled() && kind && query) {
       out.push({
-        key: 'bangumi',
-        href: SEARCH_URL + encodeURIComponent(title),
-        label: 'Bangumi',
-        tip: TIP.search,
-        icon: 'search',
-        query: title,
-        year,
-        kind,
-        cacheKey: title.toLowerCase() + '|' + year + '|' + kind
+        ...info, href: SEARCH_URL + encodeURIComponent(query), label: 'Bangumi', tip: TIP.search, icon: 'search',
+        cacheKey: query.toLowerCase() + '|' + year + '|' + kind
       });
     }
 
@@ -264,36 +320,46 @@
     }
   }
 
-  function upgrade(el, w) {
-    if (!w.cacheKey || el.dataset.jlResolved) return;
-
-    const cached = cacheGet(w.cacheKey);
-    if (cached) {
-      if (cached.id) {
-        el.dataset.jlResolved = String(cached.id);
-        paint(el, w);
-      }
-      return;
+  function upgrade(el, w, page, row) {
+    const star = row.querySelector('.starRatingContainer');
+    const type = page.querySelector('.mainDetailButtons .btnPlaystate')?.dataset.type;
+    const series = type === 'Series' && w.kind === 'series' && w.year && w.query;
+    const rate = bgmEnabled() && CFG.bgmRating !== false &&
+      series && star && anime(page);
+    // 原名、外链 ID 均进入评分键。旧版的 90 天链接缓存本身不能证明评分可信。
+    const identity = JSON.stringify([w.source, w.query, w.original, w.year, w.kind]);
+    const link = w.cacheKey && cacheGet(CACHE_KEY, w.cacheKey);
+    const rating = rate && cacheGet(SCORE_KEY, identity);
+    const id = w.directId || (validScore(rating?.score) && rating.id) || link?.id;
+    if (w.cacheKey && validId(id) && el.dataset.jlResolved !== String(id)) {
+      el.dataset.jlResolved = String(id);
+      paint(el, w);
     }
-    if (inflight.has(w.cacheKey)) return;
-
-    inflight.add(w.cacheKey);
-    enqueue(() => search(w.query, w.year, w.kind)).then((id) => {
-      inflight.delete(w.cacheKey);
-      cacheSet(w.cacheKey, id);
-      if (!id) return;
-      const row = row$();
-      const live = row && row.querySelector('[data-jl-pill="bangumi"]');
-      // 页面可能已经翻到别的条目了：只在还是同一部番剧时才改
-      if (!live || live.dataset.jlWantKey !== w.cacheKey) return;
-      live.dataset.jlResolved = String(id);
-      const page = page$();
-      const current = page ? wantPills(page).find((x) => x.key === 'bangumi') : null;
-      paint(live, current || w);
+    displayRating(star, rate && identity, rating);
+    if (!(w.cacheKey && !link) && !(rate && !rating)) return;
+    if (inflight.has(identity) || Date.now() < retryAt || Date.now() < failed.get(identity)) return;
+    inflight.add(identity);
+    enqueue(() => search(w)).then(result => {
+      inflight.delete(identity);
+      if (!result) {
+        // 网络错误不写入 7 天未命中缓存，也不在 DOM 变化时反复重试。
+        if (failed.size >= MAX_ENTRIES) failed.delete(failed.keys().next().value);
+        failed.set(identity, Date.now() + 30_000);
+        return;
+      }
+      failed.delete(identity);
+      if (w.cacheKey && (!link || (result.score && result.id !== link.id))) {
+        cacheSet(CACHE_KEY, w.cacheKey, { id: result.id });
+      }
+      if (rate) cacheSet(SCORE_KEY, identity, result);
+      log('resolved', result.id);
+      // 回包只更新缓存。当前可见页每次按自身信息取值，永远不向上次的节点写入。
+      schedule();
     });
   }
 
   function clearAll() {
+    restoreRating();
     document.querySelectorAll('[data-jl-pill]').forEach((el) => el.remove());
   }
 
@@ -301,8 +367,10 @@
     if (!ROUTE.test(location.hash)) { clearAll(); return; }
 
     const page = page$();
-    const row = row$();
-    if (!row) return;
+    const row = page?.querySelector('.itemMiscInfo-primary');
+    const itemId = page?.querySelector('.mainDetailButtons .btnPlaystate')?.dataset.id;
+    const routeId = new URLSearchParams(location.hash.split('?')[1]).get('id');
+    if (!row || (itemId && routeId && itemId !== routeId)) { clearAll(); return; }
 
     // 同 id 的旧详情页（已被 .hide 藏起来）里不留上次的胶囊：万一客户端把它重新显示出来，
     // 不会先闪一帧别的条目的链接。
@@ -312,6 +380,7 @@
     });
 
     const want = wantPills(page);
+    if (!want.some(w => w.key === 'bangumi')) restoreRating();
 
     // 1) 不需要的摘掉（换条目、外链变了、离开详情页）
     row.querySelectorAll('[data-jl-pill]').forEach((el) => {
@@ -322,7 +391,7 @@
     const nodes = want.map((w) => {
       let el = row.querySelector('[data-jl-pill="' + w.key + '"]');
       if (!el) el = create(w);
-      const wantKey = w.cacheKey || '';
+      const wantKey = w.cacheKey || w.source || '';
       if (el.dataset.jlWantKey !== wantKey) {
         // 换了番剧：上一条的解析结果作废
         delete el.dataset.jlResolved;
@@ -338,7 +407,7 @@
     if (!inPlace) nodes.forEach((n) => row.appendChild(n));
 
     // 4) Bangumi 走查询：命中后原地升级成条目页地址
-    want.forEach((w, i) => { if (w.key === 'bangumi') upgrade(nodes[i], w); });
+    want.forEach((w, i) => { if (w.key === 'bangumi') upgrade(nodes[i], w, page, row); });
   }
 
   // ------------------------------------------------------------------ 触发
@@ -350,6 +419,7 @@
   }
 
   function onRouteChange() {
+    restoreRating();
     schedule();
     [0, 400, 1200, 2500].forEach((ms) => setTimeout(sync, ms));
   }
@@ -357,9 +427,23 @@
   function boot() {
     const root = document.body || document.documentElement;
     try {
-      new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
+      new MutationObserver(records => {
+        if (!applied && !ROUTE.test(location.hash)) return;
+        if (records.some(r => r.type !== 'attributes' || r.target.matches(
+          '#itemDetailPage, .btnPlaystate, .itemExternalLinks a'
+        ))) schedule();
+      }).observe(root, { childList: true, subtree: true, characterData: true, attributes: true,
+        attributeFilter: ['class', 'data-id', 'data-type', 'href'] });
     } catch (e) { /* 老浏览器没有 MutationObserver：还有下面的定时复查 */ }
 
+    document.addEventListener('viewshow', () => { leaving = null; schedule(); }, true);
+    for (const name of ['viewbeforehide', 'viewdestroy']) {
+      document.addEventListener(name, event => {
+        if (event.target?.id !== 'itemDetailPage') return;
+        leaving = event.target;
+        if (applied && leaving.contains(applied.star)) restoreRating();
+      }, true);
+    }
     window.addEventListener('hashchange', onRouteChange);
     window.addEventListener('popstate', onRouteChange);
 

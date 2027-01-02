@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 180" fill="none">
+  <defs>
+    <linearGradient id="twig">
+      <stop stop-color="#f5bdda" stop-opacity=".06"/>
+      <stop offset=".55" stop-color="#e8a3c9" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#b497be" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="silk" x1="0" y1="0" x2=".28" y2="1">
+      <stop stop-color="#ffdeeb" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ed81ae" stop-opacity=".12"/>
+    </linearGradient>
+    <g id="petal">
+      <path d="M0 0 C-9-3-12-16-3-20 L0-16.5 3-20 C12-16 9-3 0 0Z" fill="url(#silk)" stroke="#ffd3e2" stroke-width=".6"/>
+      <path d="M0-1 Q-3-6-2-10 M0-1 2-8" stroke="#ffe9f3" stroke-width=".7" stroke-linecap="round"/>
+      <circle cx="-2" cy="-10" r="1" fill="#ffe0b2"/>
+    </g>
+    <g id="flower">
+      <use xlink:href="#petal"/>
+      <use xlink:href="#petal" transform="rotate(72)"/>
+      <use xlink:href="#petal" transform="rotate(144)"/>
+      <use xlink:href="#petal" transform="rotate(216)"/>
+      <use xlink:href="#petal" transform="rotate(288)"/>
+      <circle r="2.4" fill="#ffda9f"/>
+    </g>
+    <path id="drift" d="M0 0Q-1-8 12-12L12-8 16-9Q14-1 0 0Z" fill="url(#silk)"/>
+  </defs>
+  <g stroke="url(#twig)" stroke-linecap="round">
+    <path d="M492 10Q429 27 370 62T251 91Q202 90 142 127" stroke-width="3.6"/>
+    <path d="M476 7Q394 49 327 50T192 25M331 51Q299 75 249 89T90 83" stroke-width="1.7"/>
+    <path d="M413 39Q409 92 359 112T258 136M401 76Q426 84 445 116M375 104Q344 148 320 156M278 88Q240 115 241 147M214 101Q156 101 106 119L38 148" stroke-width="1.4"/>
+    <path d="M358 112L351 139M402 43Q359 42 338 21M320 53Q272 55 258 21M240 111L199 139M295 81Q251 70 238 58M174 104Q154 117 146 138M212 89L193 63"/>
+  </g>
+  <g opacity=".84">
+    <use xlink:href="#flower" transform="translate(246 90) rotate(-20) scale(.83)"/>
+    <use xlink:href="#flower" transform="translate(333 51) rotate(6) scale(.58)"/>
+    <use xlink:href="#flower" transform="translate(394 81) rotate(-17) scale(1.18)"/>
+    <use xlink:href="#flower" transform="translate(425 90) rotate(17) scale(.65)"/>
+    <use xlink:href="#flower" transform="translate(204 96) rotate(36) scale(.5)"/>
+    <use xlink:href="#flower" transform="translate(356 119) rotate(-24) scale(.58)"/>
+  </g>
+  <g opacity=".6">
+    <use xlink:href="#flower" transform="translate(352 69) scale(.68)"/>
+    <use xlink:href="#flower" transform="translate(437 118) rotate(30) scale(.45)"/>
+    <use xlink:href="#flower" transform="translate(255 134) scale(.57)"/>
+    <use xlink:href="#flower" transform="translate(153 109) scale(.46)"/>
+    <use xlink:href="#drift" transform="translate(87 134) rotate(11) scale(.7)"/>
+    <use xlink:href="#drift" transform="translate(117 77) rotate(66) scale(.45)"/>
+    <use xlink:href="#drift" transform="translate(186 135) rotate(114) scale(.68)"/>
+    <use xlink:href="#drift" transform="translate(303 152) rotate(9) scale(.48)"/>
+    <use xlink:href="#drift" transform="translate(327 90) rotate(92) scale(.64)"/>
+    <use xlink:href="#drift" transform="translate(453 145) rotate(71) scale(.65)"/>
+    <use xlink:href="#drift" transform="translate(45 113) rotate(122) scale(.82)"/>
+  </g>
+</svg>

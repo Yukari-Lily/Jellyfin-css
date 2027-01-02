@@ -80,19 +80,6 @@
     }
 }
 
-/* Respect the OS "reduce motion" setting: no entrance animations, spinning icons or
-   hover lifts. (Pattern also used by Abyss, MIT - https://github.com/AumGupta/abyss-jellyfin) */
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-
 /* NOTE: theme.css is the single stylesheet for the whole theme - the former
    10.11_fixes.css (dashboard-only, JS-injection workaround) and 12_fixes.css
    (Jellyfin 12+ React/MUI top bar & nav drawer) are merged in directly below.
@@ -1395,19 +1382,6 @@ div.card-hoverable.squareCard.card:hover > .cardBox-bottompadded.cardBox > .card
     z-index: -1; /* Position behind card content but above card background/image if any */
     border-radius: var(--rounded-cards); /* Match card rounding */
 }
-/* Ensures cards are positioned relatively for the ::before pseudo-element to work correctly. */
-div.card-withuserdata.card-hoverable.card,
-div.groupedCard.card-hoverable.overflowSquareCard.card,
-div.card-hoverable.squareCard.card {
-    position: relative;
-    transition: translate .18s ease;
-}
-div.card-withuserdata.card-hoverable.card:hover,
-div.groupedCard.card-hoverable.overflowSquareCard.card:hover,
-div.card-hoverable.squareCard.card:hover {
-    translate: 0 -4px;
-}
-
 /* == Home Library Button Hover Effects == */
 /* Adds a border and dimming overlay to home library buttons on hover. */
 #homeTab a.emby-button.homeLibraryButton.raised {

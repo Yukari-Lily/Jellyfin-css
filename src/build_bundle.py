@@ -8,11 +8,12 @@ Pulls the Jellyfish theme files the site actually needs, inlines every @import i
 the same order a browser would apply them, rewrites asset URLs to relative paths,
 and appends the local override sheet.
 
-Output: deploy/jellyfin/{jellyfish.css, fonts/*.woff2, img/jellypurple.jpg}
+Output: jellyfin.css, edgeone.json, fonts/, img/ and patch/ under --out
 
 usage: python3 src/build_bundle.py --overrides src/overrides.css --out /tmp/build
 """
 import argparse
+import base64
 import json
 import re
 import shutil
@@ -21,8 +22,9 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = Path("/tmp/build")          # 产物目录（会被整个删除，别指向仓库根）
+OUT = Path("/tmp/build")
 CUSTOM = ROOT / "src" / "overrides.css"
+PATCHES = ("boot.js", "home-poster.js", "item-links.js", "overview.js", "scrollbars.js", "danmaku.js")
 
 
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
@@ -60,9 +62,11 @@ def main() -> None:
     OUT = Path(args.out).resolve()
     CUSTOM = Path(args.overrides).resolve()
 
-    # 输出目录会被整个删除：一旦指到仓库根，就会毁掉 src/、patch/、README 和登录壁纸
-    if OUT == ROOT or (OUT / ".git").exists() or (OUT / "src").is_dir() or (OUT / "patch").is_dir():
-        sys.exit(f"refusing to build into {OUT}: it looks like the repository root (output dir is deleted first)")
+    # 只写构建产物。不要递归清空用户指定的目录，也不要把产物写回资源目录。
+    inputs = (ROOT / "src", ROOT / "patch", ROOT / "fonts", ROOT / "img")
+    if (OUT == ROOT or OUT in ROOT.parents or (OUT / ".git").exists() or (OUT / "src").is_dir()
+            or any(OUT == p or p in OUT.parents for p in inputs)):
+        sys.exit(f"refusing to build into {OUT}: choose a separate output directory")
     # 上游文件已随仓库 vendored 在 --upstream 下，构建不再联网
     def remote(path: str) -> str:
         f = base / path
@@ -125,6 +129,8 @@ def main() -> None:
         except Exception as e:
             print(f"  ! logo download failed ({e}), keep the theme default")
 
+    # 把樱枝插画内联进 CSS，网页端无需额外请求。
+    branch = base64.b64encode(local(ROOT / "src" / "sakura-branch.svg").encode("utf8")).decode("ascii")
     parts = [
         ("fonts/quicksand.css", quicksand),
         ("public-icon.css (Druidblack, MIT)", icons),
@@ -134,6 +140,7 @@ def main() -> None:
         ("theme.css", theme_body),
         (f"colors/{args.palette}.css", palette),
         ("card_buttons.css", card_buttons),
+        ("sakura branch", f':root {{ --sakura-branch: url("data:image/svg+xml;base64,{branch}"); }}'),
         ("custom overrides", local(CUSTOM)),
         # 站点 logo 也一起收进来，前端就完全不再请求第三方域名
         ("site logo", ':root { --logo: url("img/logo.png"); }' if logo_ok else ""),
@@ -143,16 +150,16 @@ def main() -> None:
         "/* ============================================================\n"
         "   Jellyfish self-hosted bundle\n"
         "   theme: n00bcodr/Jellyfish@7dc9422 (+ Druidblack icons@b3f5b73), vendored under src/upstream\n"
-        "   built by tools/build_bundle.py - do not edit by hand,\n"
-        "   edit custom/jellyfish-refined.css and rebuild.\n"
+        "   built by src/build_bundle.py - do not edit by hand,\n"
+        "   edit src/overrides.css and rebuild.\n"
         "   ============================================================ */\n\n"
     )
     css = banner + "".join(f"\n/* ==== {name} ==== */\n{body.strip()}\n" for name, body in parts)
 
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    (OUT / "fonts").mkdir(parents=True)
-    (OUT / "img").mkdir(parents=True)
+    for directory in ("fonts", "img", "patch"):
+        (OUT / directory).mkdir(parents=True, exist_ok=True)
+    for name in PATCHES:
+        shutil.copy2(ROOT / "patch" / name, OUT / "patch" / name)
 
     # 本地资产：字体、背景图、图标都随仓库走，构建过程不联网
     for f in ("MaterialSymbolsRounded.woff2", "Quicksand-latin.woff2",
@@ -168,60 +175,37 @@ def main() -> None:
             shutil.copy2(src, OUT / "img" / name)
 
     if (ROOT / "img" / "icons").is_dir():
-        shutil.copytree(ROOT / "img" / "icons", OUT / "img" / "icons")
+        shutil.copytree(ROOT / "img" / "icons", OUT / "img" / "icons", dirs_exist_ok=True)
 
     if logo_bytes:
         (OUT / "img" / "logo.png").write_bytes(logo_bytes)
 
-    (OUT / "jellyfin.css").write_text(css, encoding="utf8")
+    (OUT / "jellyfin.css").write_bytes(css.encode("utf8"))
 
     # EdgeOne Pages 响应头：字体是跨域加载的，必须给 Access-Control-Allow-Origin
-    (OUT / "edgeone.json").write_text(
-        json.dumps(
-            {
-                "headers": [
-                    {
-                        "source": "/fonts/*",
-                        "headers": [
-                            {"key": "Access-Control-Allow-Origin", "value": "*"},
-                            {"key": "Cache-Control", "value": "public, max-age=31536000, immutable"},
-                        ],
-                    },
-                    {
-                        # 图片的文件名是固定的：给 immutable 一年会让换图（登录壁纸）一年不生效
-                        "source": "/img/*",
-                        "headers": [
-                            {"key": "Access-Control-Allow-Origin", "value": "*"},
-                            {"key": "Cache-Control", "value": "public, max-age=3600"},
-                        ],
-                    },
-                    {
-                        "source": "/jellyfin.css",
-                        "headers": [
-                            {"key": "Access-Control-Allow-Origin", "value": "*"},
-                            {"key": "Cache-Control", "value": "public, max-age=300"},
-                        ],
-                    },
-                    # 网页端补丁：按文件精确匹配（用 /patch/* 会把 404 也标成 JS）
-                    *[
-                        {
-                            "source": f"/patch/{name}",
-                            "headers": [
-                                {"key": "Access-Control-Allow-Origin", "value": "*"},
-                                {"key": "Cache-Control", "value": "no-cache"},
-                                # 直接打开 .js 时浏览器按响应字符集解码，缺 charset 会被当成本地编码显示成乱码
-                                {"key": "Content-Type", "value": "application/javascript; charset=utf-8"},
-                                {"key": "X-Content-Type-Options", "value": "nosniff"},
-                            ],
-                        }
-                        for name in ("boot.js", "home-poster.js", "item-links.js", "danmaku.js")
-                    ],
-                ]
-            },
-            indent=2,
-        ),
-        encoding="utf8",
-    )
+    def headers_for(source, cache, mime=None):
+        headers = [
+            {"key": "Access-Control-Allow-Origin", "value": "*"},
+            {"key": "Cache-Control", "value": cache},
+        ]
+        if mime:
+            headers.extend([
+                {"key": "Content-Type", "value": f"{mime}; charset=utf-8"},
+                {"key": "X-Content-Type-Options", "value": "nosniff"},
+            ])
+        return {"source": source, "headers": headers}
+
+    config = {
+        "headers": [
+            headers_for("/fonts/*", "public, max-age=31536000, immutable"),
+            # 同名图片可以替换，避免登录壁纸被长期缓存。
+            headers_for("/img/*", "public, max-age=3600"),
+            headers_for("/jellyfin.css", "public, max-age=0, must-revalidate", "text/css"),
+            # 只匹配已发布的脚本，避免把 404 页面标成 JS。
+            *[headers_for(f"/patch/{name}", "no-cache", "application/javascript") for name in PATCHES],
+        ]
+    }
+    (OUT / "edgeone.json").write_bytes((json.dumps(config, indent=2) + "\n").encode("utf8"))
 
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
     print(f"built {OUT}")

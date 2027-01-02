@@ -1,8 +1,8 @@
 /* ============================================================
    Jellyfish self-hosted bundle
    theme: n00bcodr/Jellyfish@7dc9422 (+ Druidblack icons@b3f5b73), vendored under src/upstream
-   built by tools/build_bundle.py - do not edit by hand,
-   edit custom/jellyfish-refined.css and rebuild.
+   built by src/build_bundle.py - do not edit by hand,
+   edit src/overrides.css and rebuild.
    ============================================================ */
 
 
@@ -1950,19 +1950,6 @@ body:has(#loginPage:not(.hide)) .standalonePage {
     }
 }
 
-/* Respect the OS "reduce motion" setting: no entrance animations, spinning icons or
-   hover lifts. (Pattern also used by Abyss, MIT - https://github.com/AumGupta/abyss-jellyfin) */
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-
 /* NOTE: theme.css is the single stylesheet for the whole theme - the former
    10.11_fixes.css (dashboard-only, JS-injection workaround) and 12_fixes.css
    (Jellyfin 12+ React/MUI top bar & nav drawer) are merged in directly below.
@@ -3265,19 +3252,6 @@ div.card-hoverable.squareCard.card:hover > .cardBox-bottompadded.cardBox > .card
     z-index: -1; /* Position behind card content but above card background/image if any */
     border-radius: var(--rounded-cards); /* Match card rounding */
 }
-/* Ensures cards are positioned relatively for the ::before pseudo-element to work correctly. */
-div.card-withuserdata.card-hoverable.card,
-div.groupedCard.card-hoverable.overflowSquareCard.card,
-div.card-hoverable.squareCard.card {
-    position: relative;
-    transition: translate .18s ease;
-}
-div.card-withuserdata.card-hoverable.card:hover,
-div.groupedCard.card-hoverable.overflowSquareCard.card:hover,
-div.card-hoverable.squareCard.card:hover {
-    translate: 0 -4px;
-}
-
 /* == Home Library Button Hover Effects == */
 /* Adds a border and dimming overlay to home library buttons on hover. */
 #homeTab a.emby-button.homeLibraryButton.raised {
@@ -6210,11 +6184,14 @@ main.MuiBox-root .customPage.libraryPage:not(.noSecondaryNavPage)[data-kefin-cus
     display: flex !important;
 }
 
+/* ==== sakura branch ==== */
+:root { --sakura-branch: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDgwIDE4MCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InR3aWciPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZjViZGRhIiBzdG9wLW9wYWNpdHk9Ii4wNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2U4YTNjOSIgc3RvcC1vcGFjaXR5PSIuNzIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjQ5N2JlIiBzdG9wLW9wYWNpdHk9Ii41Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzaWxrIiB4MT0iMCIgeTE9IjAiIHgyPSIuMjgiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGVlYiIgc3RvcC1vcGFjaXR5PSIuOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlZDgxYWUiIHN0b3Atb3BhY2l0eT0iLjEyIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGcgaWQ9InBldGFsIj4KICAgICAgPHBhdGggZD0iTTAgMCBDLTktMy0xMi0xNi0zLTIwIEwwLTE2LjUgMy0yMCBDMTItMTYgOS0zIDAgMFoiIGZpbGw9InVybCgjc2lsaykiIHN0cm9rZT0iI2ZmZDNlMiIgc3Ryb2tlLXdpZHRoPSIuNiIvPgogICAgICA8cGF0aCBkPSJNMC0xIFEtMy02LTItMTAgTTAtMSAyLTgiIHN0cm9rZT0iI2ZmZTlmMyIgc3Ryb2tlLXdpZHRoPSIuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxjaXJjbGUgY3g9Ii0yIiBjeT0iLTEwIiByPSIxIiBmaWxsPSIjZmZlMGIyIi8+CiAgICA8L2c+CiAgICA8ZyBpZD0iZmxvd2VyIj4KICAgICAgPHVzZSB4bGluazpocmVmPSIjcGV0YWwiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjcGV0YWwiIHRyYW5zZm9ybT0icm90YXRlKDcyKSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMTQ0KSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMjE2KSIvPgogICAgICA8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMjg4KSIvPgogICAgICA8Y2lyY2xlIHI9IjIuNCIgZmlsbD0iI2ZmZGE5ZiIvPgogICAgPC9nPgogICAgPHBhdGggaWQ9ImRyaWZ0IiBkPSJNMCAwUS0xLTggMTItMTJMMTItOCAxNi05UTE0LTEgMCAwWiIgZmlsbD0idXJsKCNzaWxrKSIvPgogIDwvZGVmcz4KICA8ZyBzdHJva2U9InVybCgjdHdpZykiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNDkyIDEwUTQyOSAyNyAzNzAgNjJUMjUxIDkxUTIwMiA5MCAxNDIgMTI3IiBzdHJva2Utd2lkdGg9IjMuNiIvPgogICAgPHBhdGggZD0iTTQ3NiA3UTM5NCA0OSAzMjcgNTBUMTkyIDI1TTMzMSA1MVEyOTkgNzUgMjQ5IDg5VDkwIDgzIiBzdHJva2Utd2lkdGg9IjEuNyIvPgogICAgPHBhdGggZD0iTTQxMyAzOVE0MDkgOTIgMzU5IDExMlQyNTggMTM2TTQwMSA3NlE0MjYgODQgNDQ1IDExNk0zNzUgMTA0UTM0NCAxNDggMzIwIDE1Nk0yNzggODhRMjQwIDExNSAyNDEgMTQ3TTIxNCAxMDFRMTU2IDEwMSAxMDYgMTE5TDM4IDE0OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICAgIDxwYXRoIGQ9Ik0zNTggMTEyTDM1MSAxMzlNNDAyIDQzUTM1OSA0MiAzMzggMjFNMzIwIDUzUTI3MiA1NSAyNTggMjFNMjQwIDExMUwxOTkgMTM5TTI5NSA4MVEyNTEgNzAgMjM4IDU4TTE3NCAxMDRRMTU0IDExNyAxNDYgMTM4TTIxMiA4OUwxOTMgNjMiLz4KICA8L2c+CiAgPGcgb3BhY2l0eT0iLjg0Ij4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2Zsb3dlciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQ2IDkwKSByb3RhdGUoLTIwKSBzY2FsZSguODMpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNmbG93ZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzMyA1MSkgcm90YXRlKDYpIHNjYWxlKC41OCkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2Zsb3dlciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzk0IDgxKSByb3RhdGUoLTE3KSBzY2FsZSgxLjE4KSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjZmxvd2VyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MjUgOTApIHJvdGF0ZSgxNykgc2NhbGUoLjY1KSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjZmxvd2VyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDQgOTYpIHJvdGF0ZSgzNikgc2NhbGUoLjUpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNmbG93ZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM1NiAxMTkpIHJvdGF0ZSgtMjQpIHNjYWxlKC41OCkiLz4KICA8L2c+CiAgPGcgb3BhY2l0eT0iLjYiPgogICAgPHVzZSB4bGluazpocmVmPSIjZmxvd2VyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTIgNjkpIHNjYWxlKC42OCkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2Zsb3dlciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDM3IDExOCkgcm90YXRlKDMwKSBzY2FsZSguNDUpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNmbG93ZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NSAxMzQpIHNjYWxlKC41NykiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2Zsb3dlciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUzIDEwOSkgc2NhbGUoLjQ2KSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjZHJpZnQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg3IDEzNCkgcm90YXRlKDExKSBzY2FsZSguNykiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2RyaWZ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTcgNzcpIHJvdGF0ZSg2Nikgc2NhbGUoLjQ1KSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjZHJpZnQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4NiAxMzUpIHJvdGF0ZSgxMTQpIHNjYWxlKC42OCkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2RyaWZ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDMgMTUyKSByb3RhdGUoOSkgc2NhbGUoLjQ4KSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjZHJpZnQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyNyA5MCkgcm90YXRlKDkyKSBzY2FsZSguNjQpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNkcmlmdCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDUzIDE0NSkgcm90YXRlKDcxKSBzY2FsZSguNjUpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNkcmlmdCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDUgMTEzKSByb3RhdGUoMTIyKSBzY2FsZSguODIpIi8+CiAgPC9nPgo8L3N2Zz4K"); }
+
 /* ==== custom overrides ==== */
 /* ============================================================
    本站覆盖层（由 src/build_bundle.py 追加在整包最后）
    改样式只改这个文件与 src/colors/anime-sakura.css，然后重新构建；
-   根目录 jellyfish.css 是构建产物，不要手改。
+   根目录 jellyfin.css 是构建产物，不要手改。
    ------------------------------------------------------------
    颜色在调色板里，质感/动效/间距在下面的 :root 里，
    组件规则只引用 token，不再写死颜色与时长。
@@ -6223,9 +6200,13 @@ main.MuiBox-root .customPage.libraryPage:not(.noSecondaryNavPage)[data-kefin-cus
 :root {
   /* 版本标记：部署后在线上 CSS 里搜这串字符确认新版本已生效。
      刻意不叫 --theme-updated-on（上游用它渲染页脚的“最后更新于…”）。 */
-  --yukari-version: "v1.2.42";
+  --yukari-version: "v1.2.73";
 
   /* ---- 樱夜色板（只做光晕与细节的点缀色，主色在调色板里） ---- */
+  --rose: var(--primary-r), var(--primary-g), var(--primary-b);
+  --satin: linear-gradient(115deg, rgba(255, 232, 246, .075), transparent 43%, rgba(var(--moon-rgb), .055));
+  --sakura-progress: linear-gradient(90deg, #d398c6, var(--sakura) 62%, var(--sakura-pale));
+  --silk-pink: linear-gradient(135deg, #ffcbdb, var(--sakura) 55%, #e497ba);
   --sakura: var(--primary-accent-color);           /* #f2a0bf */
   --sakura-pale: #ffd3e2;                          /* 淡樱：链接、强调文字 */
   --moon-rgb: 184, 169, 232;                       /* 月光紫 #b8a9e8 */
@@ -6248,7 +6229,7 @@ main.MuiBox-root .customPage.libraryPage:not(.noSecondaryNavPage)[data-kefin-cus
 
   /* ---- 文字 ---- */
   --ui-text: #f7f2f8;
-  --ui-text-dim: rgba(247, 242, 248, .64);
+  --ui-text-dim: rgba(247, 242, 248, .68);
   /* 上游用 color-mix(强调色 70%, #fff) 算链接色；直接给淡樱，免得依赖 color-mix */
   --accent-text-color: var(--sakura-pale);
 
@@ -6263,9 +6244,9 @@ main.MuiBox-root .customPage.libraryPage:not(.noSecondaryNavPage)[data-kefin-cus
   --glass-shadow: 0 18px 48px rgba(4, 3, 10, .38);
 
   /* Modern 顶栏的 --bar-*（上游定义，这里只换值） */
-  --bar-fill: rgba(18, 14, 29, .76);
-  --bar-sheen: linear-gradient(120deg, rgba(255, 255, 255, .07), rgba(var(--moon-rgb), .035) 48%, rgba(255, 255, 255, 0));
-  --bar-edge: rgba(255, 255, 255, .12);
+  --bar-fill: rgba(20, 14, 33, .84);
+  --bar-sheen: linear-gradient(108deg, rgba(var(--rose), .145), rgba(var(--moon-rgb), .085) 35%, transparent 70%);
+  --bar-edge: rgba(244, 213, 239, .20);
   --bar-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 36px rgba(4, 3, 10, .38);
 
   /* ---- 圆角：封面与描边共用 --rounded-cards，其余三档 ---- */
@@ -6281,6 +6262,7 @@ main.MuiBox-root .customPage.libraryPage:not(.noSecondaryNavPage)[data-kefin-cus
 
   /* ---- 动效：只动 transform / opacity，统一缓动 ---- */
   --ease: cubic-bezier(.22, .8, .24, 1);
+  --dur-press: 90ms;
   --dur-1: 160ms;
   --dur-2: 240ms;
   --dur-3: 360ms;
@@ -6297,7 +6279,7 @@ main.MuiBox-root .customPage.libraryPage:not(.noSecondaryNavPage)[data-kefin-cus
   /* 压在背景图上的独立小块（我的媒体胶囊）：深夜空实底，不用 backdrop-filter。
      白色 4.5% 的 --ui-surface 叠在亮背景图上会发灰发白，字和图标糊进画面。 */
   --tile-fill: rgba(12, 10, 20, .74);
-  --tile-fill-hover: linear-gradient(var(--accent-tint), var(--accent-tint)), rgba(12, 10, 20, .82);
+  --art-shade: rgba(12, 9, 20, .68); /* 封面进度轨道 */
 
   /* 强调色的淡底，代替整块实心色 */
   --accent-tint: rgba(var(--primary-r), var(--primary-g), var(--primary-b), .16);
@@ -6306,6 +6288,12 @@ main.MuiBox-root .customPage.libraryPage:not(.noSecondaryNavPage)[data-kefin-cus
   --accent-surface: color-mix(in srgb, var(--sakura) 14%, var(--secondary-background-color));
   --accent-surface-strong: color-mix(in srgb, var(--sakura) 22%, var(--secondary-background-color));
 
+  /* 危险操作 */
+  --danger-ink: #ffb7b5;
+  --danger-fill: #ffaba5;
+  --danger-soft: rgba(255, 114, 113, .13);
+  --danger-line: rgba(255, 151, 145, .32);
+
   /* 我的媒体每行几个：电脑 5 列，手机 2 列 */
   --my-media-cols: 5;
 
@@ -6313,7 +6301,7 @@ main.MuiBox-root .customPage.libraryPage:not(.noSecondaryNavPage)[data-kefin-cus
   --card-pad-top: 3px;
   --card-pad-side: 4px;     /* 不得小于 4px：悬停描边 2px 会顶到邻卡 */
   --card-pad-bottom: 10px;
-  --grid-gap: 6px;
+  --grid-gap: clamp(8px, .8vw, 12px);
 
   /* 登录页装饰动画：改成 paused 即一行关闭（背景平移、花瓣、光晕都停在原位） */
   --login-anim: running;
@@ -6332,6 +6320,14 @@ html {
   background-color: var(--primary-background-color);
   background-image: var(--night-sky);
   background-attachment: fixed;
+}
+
+/* 入口的列数取决于可用宽度。避免平板上五列把图标旁的名称挤掉。 */
+@media (max-width: 68em) {
+  :root { --my-media-cols: 4; }
+}
+@media (max-width: 54em) {
+  :root { --my-media-cols: 3; }
 }
 
 /* 只在真正的手机宽度才降到 2 列。不要用 html.layout-mobile：
@@ -6399,16 +6395,92 @@ body:has(#loginPage.hide) .backdropContainer {
   letter-spacing: 0.01em;
 }
 
-/* 首页分区标题前一小段色条：全页唯一的“装饰性”颜色，删掉这三行也不影响别处 */
-#indexPage .sectionTitle::before {
+/* 首页保留原来的标题行高，左侧短线保持竖直。把 h2（1.5em）的留白移到整行链接上，
+   桌面保留下方 .35em，移动端保留上方 .5em，文字和箭头共用中线。 */
+#indexPage .sectionTitleTextButton {
+  align-items: center;
+}
+.layout-desktop #indexPage .sectionTitleTextButton {
+  padding-block-end: calc(1.5 * .35em) !important;
+}
+.layout-mobile #indexPage .sectionTitleTextButton {
+  padding-block-start: calc(1.5 * .5em) !important;
+}
+#indexPage .sectionTitleTextButton > .sectionTitle {
+  margin: 0;
+  padding-block-start: 0;
+}
+#indexPage .sectionTitle,
+#itemDetailPage .detailPageSecondaryContainer .sectionTitle-cards {
+  display: inline-flex;
+  align-items: center;
+}
+#itemDetailPage .detailPageSecondaryContainer .sectionTitle-cards {
+  line-height: 1.25;
+}
+#indexPage .sectionTitle::before,
+#itemDetailPage .detailPageSecondaryContainer .sectionTitle-cards::before {
   content: "";
   display: inline-block;
+  flex: 0 0 auto;
   width: 3px;
-  height: 0.95em;
-  margin-right: 0.55rem;
+  height: .9em;
+  margin-inline-end: .55rem;
   border-radius: 2px;
   background: linear-gradient(var(--sakura), rgb(var(--moon-rgb)));
-  vertical-align: -0.08em;
+}
+#indexPage .sectionTitle::before {
+  height: .95em;
+}
+
+/* 旧版在小屏为两层顶栏预留 9.5em。新版首页已经排在顶栏下方。 */
+@media (max-width: 380px) {
+  .layout-mobile #reactRoot:has(.MuiAppBar-root) #indexPage.libraryPage {
+    padding-top: 0 !important;
+  }
+}
+
+/* 首页的标题和卡片本身已有留白。仅收紧片单间距，保留电视上的焦点空间。 */
+html:not(.layout-tv) #indexPage .homeSectionsContainer .verticalSection-extrabottompadding {
+  margin-bottom: 1.7rem;
+}
+html:not(.layout-tv) #indexPage .homeSectionsContainer {
+  --shelf-title-top: .9rem;
+}
+html:not(.layout-tv) #indexPage .homeSectionsContainer .sectionTitleContainer-cards {
+  padding-top: var(--shelf-title-top);
+}
+/* 左右翻页键是标题容器的相邻元素。对齐 h2 的首行（字号为正文的 1.5 倍），
+   沿用原生按钮的大小，避免把标题下方的留白算入中线。 */
+.layout-desktop #indexPage .homeSectionsContainer .sectionTitleContainer-cards + .emby-scrollbuttons {
+  top: var(--shelf-title-top);
+  padding-top: 0;
+  height: 1.5lh;
+}
+html:not(.layout-tv) #indexPage .homeSectionsContainer .itemsContainer {
+  margin-top: .65rem;
+}
+
+/* 只有可以进入的片单才显示方向提示。 */
+#indexPage .sectionTitleTextButton > .material-icons.chevron_right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  margin: 0;
+  margin-inline-start: .16em;
+  padding: 0;
+  font-size: 1.35em;
+  line-height: 1;
+  color: var(--ui-text-dim);
+  transition: color var(--dur-1) var(--ease), translate var(--dur-2) var(--ease);
+}
+#indexPage .sectionTitleTextButton:is(:hover, :focus-visible) > .chevron_right {
+  color: var(--sakura);
+}
+@media (hover: hover) and (pointer: fine) {
+  [dir="ltr"] #indexPage .sectionTitleTextButton:hover > .chevron_right { translate: 2px; }
+  [dir="rtl"] #indexPage .sectionTitleTextButton:hover > .chevron_right { translate: -2px; }
 }
 
 /* 卡片：标题亮、副标题压低，避免副标题偏色抢眼。
@@ -6428,7 +6500,7 @@ body:has(#loginPage.hide) .backdropContainer {
 
 /* ---------- 2. 我的媒体：等宽网格 ---------- */
 
-/* 我的媒体有两种渲染方式，取决于客户端版本：
+/* 首页设置中的「我的媒体 (小)」与「我的媒体」分别渲染为：
    a) 按钮（.homeLibraryButton）：容器是 .vertical-wrap
    b) 卡片（.card[data-type="CollectionFolder"]）：容器是横向 scrollSlider
    两种都要变成「一行 N 个、列宽自适应」的网格，否则 b) 会一直横向滚动、每屏 4 个。 */
@@ -6454,6 +6526,32 @@ body:has(#loginPage.hide) .backdropContainer {
   flex: none !important;
 }
 
+/* 图库入口的卡片本身有半个字号的透明边框，两张相邻就有一格间距。 */
+#indexPage .itemsContainer:has(> .card[data-type="CollectionFolder"]) {
+  gap: 0;
+}
+#homeTab .itemsContainer > .card[data-type="CollectionFolder"] > .cardBox {
+  margin: 0 !important;
+}
+/* 本站横图自带库名。占位图和卸载后的空地址保留标题，有图时仍可读屏。 */
+#indexPage .card[data-type="CollectionFolder"] .cardBox:has(
+  .cardImageContainer:not(.defaultCardBackground, .lazy-hidden)[style*="background-image"][style*="url("],
+  .cardImageContainer:not(.defaultCardBackground, .lazy-hidden) img[src]:not([src=""], .lazy-hidden)
+) > .cardText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+}
+/* 十个入口在平板上排成两行，首页普通片单保持原来的列宽。 */
+@media (width > 45em) {
+  #indexPage .itemsContainer:has(> .homeLibraryButton:nth-child(10):last-child),
+  #indexPage .itemsContainer:has(> .card[data-type="CollectionFolder"]:nth-child(10):last-child) {
+    --my-media-cols: 5;
+  }
+}
+
 /* 主题给首页胶囊的 width: fit-content / 实心紫 / 18px 圆角都带 !important，
    所以这里用同样的 #indexPage #homeTab 前缀压过去，并且必须排在主题之后。 */
 #indexPage #homeTab a.homeLibraryButton.raised.emby-button {
@@ -6463,21 +6561,23 @@ body:has(#loginPage.hide) .backdropContainer {
   max-width: none !important;
   margin: 0 !important;
   height: 3.75rem;
-  padding: 0 0.85rem !important;
+  padding: 0 clamp(.5rem, 1vw, .85rem) !important;
   display: flex !important;
   align-items: center;
-  gap: 0.75rem;
+  gap: clamp(.45rem, .85vw, .75rem);
+  container: media-entry / inline-size;
   border-radius: var(--radius-m) !important;
   border: 1px solid var(--glass-line);
-  background: var(--glass-sheen), var(--tile-fill) !important;
+  background: linear-gradient(112deg, rgba(var(--rose), .115), rgba(var(--moon-rgb), .05) 62%), var(--tile-fill) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 6px 18px rgba(4, 3, 10, .22) !important;
   color: var(--ui-text) !important;
-  transition: background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease);
+  transition: background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
 }
 
 #indexPage #homeTab a.homeLibraryButton.raised.emby-button:hover,
 #indexPage #homeTab a.homeLibraryButton.raised.emby-button:focus-visible {
-  background: var(--tile-fill-hover) !important;
+  /* 保持高光层不变，让底色在进入和移出时都能平滑过渡。 */
+  background-color: var(--accent-surface) !important;
   border-color: var(--ui-border-hover);
   color: var(--ui-text) !important;
 }
@@ -6486,7 +6586,7 @@ body:has(#loginPage.hide) .backdropContainer {
   box-shadow: var(--ring) !important;
 }
 
-/* 图标收进一个小色块：整页的紫色基本只剩这里 */
+/* 媒体入口的图标与详情页播放键沿用同一层樱粉高光。 */
 #indexPage #homeTab .homeLibraryButton .homeLibraryIcon {
   flex: 0 0 auto;
   display: inline-flex;
@@ -6495,15 +6595,16 @@ body:has(#loginPage.hide) .backdropContainer {
   width: 2.25rem;
   height: 2.25rem;
   margin-right: 0 !important;
-  border-radius: 11px;
-  background: linear-gradient(145deg, var(--accent-tint-strong), var(--accent-tint));
-  color: var(--accent-text-color) !important;
+  border-radius: var(--radius-s);
+  background: var(--silk-pink);
+  box-shadow: inset 0 1px 0 rgba(255, 243, 247, .36), 0 3px 14px rgba(var(--rose), .16);
+  color: #30172c !important;
   font-size: 1.15rem !important;
-  transition: background-color var(--dur-1) var(--ease);
+  transition: transform var(--dur-2) var(--ease);
 }
 
-#indexPage #homeTab .homeLibraryButton:hover .homeLibraryIcon {
-  background: var(--accent-tint-strong);
+#indexPage #homeTab .homeLibraryButton:is(:hover, :focus-visible) .homeLibraryIcon {
+  background-color: var(--accent-tint);
 }
 
 #indexPage #homeTab .homeLibraryButton .homeLibraryText {
@@ -6513,7 +6614,27 @@ body:has(#loginPage.hide) .backdropContainer {
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  text-align: left;
+  text-align: start;
+  line-height: 1.32;
+  white-space: normal;
+  line-break: strict;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 长库名可在括号前折行。根据按钮自身的可用空间调整图标，兼顾平板五列和手机两列。 */
+@container media-entry (width < 155px) {
+  #indexPage #homeTab .homeLibraryButton .homeLibraryIcon {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 9px;
+  }
+  #indexPage #homeTab .homeLibraryButton .homeLibraryText {
+    font-size: clamp(.82rem, 10.5cqi, .92rem);
+  }
 }
 
 /* 老引擎（不支持 :has）退回等宽胶囊：不再按文字长短参差 */
@@ -6553,6 +6674,11 @@ body:has(#loginPage.hide) .backdropContainer {
 .layout-desktop #itemDetailPage:has(.nameContainer .itemName.subtitle),
 .layout-desktop #itemDetailPage:has(.nameContainer .itemName.originalTitle) {
   --dt-pt: calc(var(--dt-logo) + var(--dt-gap) + 84px);
+}
+
+/* 剧集名、季集信息和原名同屏时，第三行还需要一份副标题的行高和上边距。 */
+.layout-desktop #itemDetailPage:has(.nameContainer .itemName.subtitle:not(.hide)):has(.nameContainer .itemName.originalTitle:not(.hide)) {
+  --dt-pt: calc(var(--dt-logo) + var(--dt-gap) + 84px + 1.8rem);
 }
 
 /* 内容整体上移后要给悬浮顶栏留出呼吸位。注意两件事：
@@ -6656,6 +6782,8 @@ body:has(#loginPage.hide) .backdropContainer {
 /* 主标题：剧集名 / 电影名 / 单集标题 */
 .layout-desktop #itemDetailPage .nameContainer .parentName,
 .layout-desktop #itemDetailPage .nameContainer .itemName {
+  /* 原生标题的行尾内边距也要计入最大宽度，长片名才不会撑出标题列。 */
+  box-sizing: border-box;
   font-size: 2.4rem !important;
   line-height: 1.15 !important;
   font-weight: 650 !important;
@@ -6664,7 +6792,7 @@ body:has(#loginPage.hide) .backdropContainer {
   max-width: 100% !important;
 }
 
-/* 主标题固定一行 + 省略号。
+/* 仍使用绝对定位的详情页固定一行，番剧和季在下方改用网格，允许换行。
    这一步是「标题换行时副标题被面板压住」的根治办法：.nameContainer 是绝对定位的，
    它下面板的位置只能靠 --dt-pt 这个固定值预留，行数一变就必然对不上。
    实测：36px 标题在 1280 宽下只有约 600px 可用，18 个汉字的番名会折成两行，
@@ -6684,6 +6812,19 @@ body:has(#loginPage.hide) .backdropContainer {
   vertical-align: top !important;
 }
 
+/* 只有宽屏会将电影操作键放在片名右侧。窄窗按钮已换行，不能继续向左推片名。 */
+.layout-desktop #itemDetailPage:has(.mainDetailButtons .btnPlaystate[data-type="Movie"]) {
+  @media (width > 45em) {
+    &:not(:has(.mainDetailButtons > :nth-child(5 of :not(.hide, [hidden])))) .nameContainer {
+      right: calc(3.3% + 15.5rem) !important;
+    }
+  }
+  & .nameContainer h1.itemName {
+    padding-inline: 0 !important;
+    font-size: clamp(1.45rem, 3.25vw - .7rem, 2.4rem) !important;
+  }
+}
+
 /* 副标题：季集信息（第 1 季 - 第 2 集）与原名，更小、压在主标题下面 */
 .layout-desktop #itemDetailPage .nameContainer .itemName.subtitle,
 .layout-desktop #itemDetailPage .nameContainer .itemName.originalTitle {
@@ -6700,7 +6841,7 @@ body:has(#loginPage.hide) .backdropContainer {
 }
 
 /* 两段已经上下排列，去掉原来的 "-" 分隔符 */
-.layout-desktop #itemDetailPage .nameContainer:has(.itemName.subtitle) .parentName::after {
+#itemDetailPage .nameContainer:has(.itemName.subtitle) .parentName::after {
   content: none !important;
 }
 
@@ -6713,13 +6854,19 @@ body:has(#loginPage.hide) .backdropContainer {
   }
 }
 
-/* 没有简介、也没有可展示信息的面板不要留一条空的深色条。 */
-#itemDetailPage .detailSection .detailSectionContent:not(:has(.overview:not(.hide))):not(:has(.mediaInfoItem)):not(:has(.trackSelections)) {
+/* 简介可以为空。人物生卒日期、播出时间、宣传语和录制选项也需要可见。 */
+#itemDetailPage .detailSection .detailSectionContent:not(:has(> :not(.hide, :empty, .overview-controls, .itemTags, .itemExternalLinks))) {
   display: none !important;
+}
+/* 上游空面板判断忽略了录制选项，内容加载后只恢复这一类容器。 */
+#itemDetailPage .detailSection .detailSectionContent:not(.hide):has(> .seriesRecordingEditor:not(.hide, :empty)) {
+  display: block !important;
 }
 
 /* 播放/收藏/更多：搬到标题同一行，垂直居中对齐 */
 .layout-desktop #itemDetailPage .mainDetailButtons {
+  max-width: 21rem;
+  flex-wrap: nowrap;
   position: absolute !important;
   top: calc(var(--dt-logo) + var(--dt-gap)) !important;
   right: 3.3% !important;
@@ -6728,6 +6875,7 @@ body:has(#loginPage.hide) .backdropContainer {
 }
 
 .layout-desktop #itemDetailPage .mainDetailButtons .detailButton {
+  min-width: 0;
   pointer-events: auto !important;
 }
 
@@ -6767,9 +6915,8 @@ body:has(#loginPage.hide) .backdropContainer {
   margin-bottom: 0 !important;
 }
 
-/* 季度页没有简介和年份行，不再为不存在的玻璃面板保留 34px。
-   有简介/ Track 的页面仍走上面的统一信息区预留。 */
-.layout-desktop #itemDetailPage:not(:has(.detailSectionContent .overview:not(.hide))):not(:has(.trackSelections:not(.hide))) .detailPagePrimaryContent > .detailSection {
+/* 没有简介也没有轨道时减少占位。番剧和季详情会进一步按内容自动排版。 */
+.layout-desktop #itemDetailPage:where(:not(:has(.detailSectionContent .overview:not(.hide), .trackSelections:not(.hide)))) .detailPagePrimaryContent > .detailSection {
   padding-top: 20px !important;
 }
 /* 工作室 / 类型 这一栏整块隐藏（所有布局都不要） */
@@ -6814,7 +6961,63 @@ body:has(#loginPage.hide) .backdropContainer {
    会把「工作室/类型」那组信息往下顶一大截）。 */
 #itemDetailPage .itemExternalLinks { display: none !important; }
 
+/* 收藏与已看用两种已有的点缀色，覆盖上游的亮绿色。 */
+#itemDetailPage .mainDetailButtons .ratingbutton-icon-withrating,
+#childrenContent .listItem[data-type="Episode"] .ratingbutton-icon-withrating,
+.card .cardOverlayButton-br .ratingbutton-icon-withrating,
+.card .cardOverlayButton-br .MuiSvgIcon-colorError[data-testid="FavoriteIcon"] {
+  color: var(--sakura);
+}
+#itemDetailPage .mainDetailButtons .playstatebutton-icon-played,
+#childrenContent .listItem[data-type="Episode"] .playstatebutton-icon-played,
+.card .cardOverlayButton-br .playstatebutton-icon-played,
+.card .cardOverlayButton-br .MuiSvgIcon-colorError[data-testid="CheckIcon"] {
+  color: rgb(var(--moon-rgb)) !important;
+}
+
+/* 触屏松手后仍可能保留 :hover。按钮保持正文色，选中状态只由图标表示。 */
+@media (hover: none) {
+  #itemDetailPage .mainDetailButtons :is(.btnUserRating, .btnPlaystate) {
+    color: var(--ui-text) !important;
+  }
+  #itemDetailPage .mainDetailButtons :is(.btnUserRating, .btnPlaystate):hover:not(:active) {
+    filter: none;
+  }
+}
+
+/* 图标字体只有空心字形。支持曲线路径时用实心表示已收藏，旧版仍有颜色提示。 */
+@supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
+  #itemDetailPage .mainDetailButtons .ratingbutton-icon-withrating::before,
+  #childrenContent .listItem[data-type="Episode"] .ratingbutton-icon-withrating::before,
+  .card .cardOverlayButton-br .ratingbutton-icon-withrating::before {
+    content: "";
+    display: block;
+    width: 1em;
+    height: 1em;
+    background: currentColor;
+    clip-path: shape(from 50% 90%,
+      curve to 6% 36% with 37% 79% / 6% 56%,
+      curve to 50% 21% with 6% 10% / 35% 4%,
+      curve to 94% 36% with 65% 4% / 94% 10%,
+      curve to 50% 90% with 94% 56% / 63% 79%, close);
+  }
+  /* 详情页实心爱心高度略大于其余图标，轻微收敛以保持整行视觉等大。 */
+  #itemDetailPage .mainDetailButtons .ratingbutton-icon-withrating::before {
+    transform: scale(.86);
+  }
+}
+
 /* ---------- 3b. 详情页（手机） ---------- */
+/* Jellyfin 的 videoosd.scss 在窄屏全局隐藏 .btnUserRating。
+   只恢复详情页允许收藏的按钮，保留播放器和不可收藏条目的隐藏状态。 */
+@media (max-width: 30em) {
+  #itemDetailPage .mainDetailButtons .btnUserRating:not(.hide, [hidden]) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
 /* 顶图、封面、按钮、简介四段的垂直节奏都由这里的 token 派生：
    --dt-mobile-top    页面顶部为悬浮顶栏预留的高度（顶图要顶到它上面）
    --dt-hero          顶图自身高度（矮屏 180px 起，大屏不超过 420px）
@@ -6852,8 +7055,7 @@ body:has(#loginPage.hide) .backdropContainer {
     content: none !important;
   }
 
-  /* 封面放大到 33vw。上沿向上重叠顶图 40px，下沿与按钮行底边对齐；
-     高度随标题行数伸缩，封面背景仍由 cover 裁切，不会把图片拉长变形。 */
+  /* 竖版封面列宽 33vw。上沿重叠顶图 40px，最大高度到按钮行底边。 */
   .layout-mobile #itemDetailPage.itemDetailPage .detailImageContainer .card.portraitCard {
     width: var(--dt-cover) !important;
     /* 上游把封面宽度写死在 30vw 的 max-width 上，只改 width 会被它夹回去 */
@@ -6868,6 +7070,14 @@ body:has(#loginPage.hide) .backdropContainer {
     height: auto !important;
     margin-top: 0 !important;
   }
+  /* 标题列较短时，按可用高度缩小竖版海报，防止封面盖住下方的简介。 */
+  .layout-mobile #itemDetailPage .detailImageContainer .portraitCard > .cardBox {
+    aspect-ratio: 2 / 3;
+    height: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
   /* Logo 收小后落在顶图右下角，左右边线与标题列一致，因此与标题水平居中对齐。 */
   #itemDetailPage .detailLogo {
     /* 左右边线与标题列完全一致：Logo 的定位基准是整页，标题列还额外含页面留白 3.3% */
@@ -6892,8 +7102,32 @@ body:has(#loginPage.hide) .backdropContainer {
   /* 标题区的下内边距会落在按钮行之后，去掉它，让 ribbon 的底边就是按钮行底边 */
   #itemDetailPage .detailRibbon { padding-bottom: 0 !important; }
 
-  /* 按钮在标题列内居中，间距随屏宽 4–6px。
-     封面变宽后这一列只剩约 210px，按钮直径同步收到 30–38px 才不会换行。 */
+  /* 中文标题均衡换行，连续外文也能在标题列内折行。 */
+  .layout-mobile #itemDetailPage .nameContainer :is(.parentName, .itemName) {
+    max-width: 100%;
+    padding-inline: 0;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    color: var(--ui-text);
+  }
+  .layout-mobile #itemDetailPage .nameContainer h1:is(.parentName, .itemName) {
+    font-size: clamp(1.4rem, 5.35vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .layout-mobile #itemDetailPage .nameContainer :is(.parentName, .itemName) a {
+    display: inline;
+    white-space: normal;
+    font-weight: inherit;
+  }
+  .layout-mobile #itemDetailPage .nameContainer .itemName:is(.subtitle, .originalTitle) {
+    font-size: .96rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ui-text-dim);
+  }
+
+  /* 常用按钮在标题列内居中。续播、预告等操作较多时允许换行。 */
   #itemDetailPage .mainDetailButtons {
     justify-content: center !important;
     gap: var(--dt-control-gap);
@@ -6916,9 +7150,9 @@ body:has(#loginPage.hide) .backdropContainer {
     box-shadow: none !important;
   }
   #itemDetailPage .mainDetailButtons .btnPlay {
-    flex-basis: calc(var(--dt-control) + 4px);
-    width: calc(var(--dt-control) + 4px);
-    height: calc(var(--dt-control) + 4px);
+    flex-basis: var(--dt-control);
+    width: var(--dt-control);
+    height: var(--dt-control);
   }
   #itemDetailPage .mainDetailButtons .btnPlay .detailButton-icon {
     color: var(--sakura-pale);
@@ -6932,6 +7166,24 @@ body:has(#loginPage.hide) .backdropContainer {
   #itemDetailPage .mainDetailButtons .detailButton-icon {
     font-size: 1.45rem;
     line-height: 1;
+  }
+
+  /* 六个及以上操作允许均衡换行，避免“更多”单独一排。
+     图标间距由按钮外边距决定，抵消模板中按钮之间的空格。 */
+  @supports (text-wrap: balance) {
+    #itemDetailPage .mainDetailButtons:has(> :nth-child(6 of .detailButton:not(.hide, [hidden]))) {
+      display: block;
+      text-align: center;
+      text-wrap: balance;
+      line-height: 0;
+      word-spacing: -.25em;
+    }
+    #itemDetailPage .mainDetailButtons:has(> :nth-child(6 of .detailButton:not(.hide, [hidden]))) > .detailButton:not(.hide, [hidden]) {
+      display: inline-flex;
+      margin: 2px calc(.4 * var(--dt-control-gap)) !important;
+      vertical-align: middle;
+      word-spacing: normal;
+    }
   }
 
   /* 标题从顶图下方的纯黑背景开始，不再压在插画上。
@@ -6967,6 +7219,138 @@ body:has(#loginPage.hide) .backdropContainer {
   }
 }
 
+/* 整部番与季详情只看主操作区的条目类型，避免被「接下来」的卡片误触发。 */
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage:has(.mainDetailButtons .btnPlaystate:is([data-type="Series"], [data-type="Season"])) {
+  /* 仅在相邻段落之间加间距，首尾跟随标题和后续分区的留白。 */
+  & .detailSectionContent > .overview {
+    line-height: 1.68;
+    letter-spacing: .008em;
+    line-break: strict;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  & .overview > bdi > p { margin-block: 0; }
+  & .overview > bdi > p + p { margin-top: .35em; }
+
+  /* 没装网页补丁时，Jellyfin 不会随窗口大小更新展开键。没有展开键就保留全文。
+     overview.js 接管后保留原生行数限制，供浏览器测量实际溢出。 */
+  & .overview.detail-clamp-text:not([data-jf-overview]):not(:has(+ .overview-controls .overview-expand:not(.hide, [hidden]))) {
+    -webkit-line-clamp: unset;
+  }
+  & .overview-controls { justify-content: flex-start; }
+  & .overview-expand:not(.hide, [hidden]) {
+    box-sizing: border-box;
+    min-height: 2.2rem;
+    margin: .1rem 0 0;
+    padding: 0;
+    padding-inline-end: .6rem;
+    gap: .6em;
+    border-radius: .35rem;
+    font-size: .92rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--sakura-pale);
+    transition: color var(--dur-1) var(--ease);
+  }
+  & .overview-expand::after {
+    content: "";
+    width: .4em;
+    height: .4em;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(.1em) rotate(225deg);
+    transition: transform var(--dur-2) var(--ease);
+  }
+  & .detail-clamp-text + .overview-controls .overview-expand::after {
+    transform: translateY(-.1em) rotate(45deg);
+  }
+  & .overview-expand:not(.hide):is(:hover, :focus-visible) { color: var(--sakura); }
+  & .overview-expand:focus-visible {
+    outline: 2px solid var(--sakura-pale);
+    outline-offset: 2px;
+  }
+  @media (pointer: coarse) {
+    & .overview-expand:not(.hide, [hidden]) { min-height: 2.8rem; }
+  }
+}
+
+/* 标题、按钮和评分按内容自然撑高，隐藏的评分行不留占位。
+   保持海报和 Logo 的原位置，正文仍与片名左对齐。 */
+.layout-desktop #itemDetailPage:has(.mainDetailButtons .btnPlaystate:is([data-type="Series"], [data-type="Season"])) {
+  & .detailLogo {
+    filter: drop-shadow(0 0 .85px rgba(255, 242, 248, .65)) drop-shadow(0 3px 12px rgba(0, 0, 0, .55));
+  }
+  & .detailRibbon {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: .9rem 1rem;
+    height: auto !important;
+    margin: 0 !important;
+    /* 窄窗在下方由封面列统一留白，避免标题重复缩进。 */
+    @media (width > 45em) {
+      padding: calc(var(--dt-logo) + var(--dt-gap)) 3.3% 0 calc(var(--dt-col) - 3.3%) !important;
+    }
+  }
+  & .infoWrapper { display: contents; }
+  & :is(.nameContainer, .mainDetailButtons, .itemMiscInfo-primary) {
+    position: relative !important;
+    inset: auto !important;
+    min-width: 0;
+  }
+  & .nameContainer { grid-area: 1 / 1; }
+  & .nameContainer h1:is(.parentName, .itemName) {
+    font-size: clamp(1.625rem, 2.45vw, 2.4rem) !important;
+    line-height: 1.22 !important;
+  }
+  & .nameContainer :is(h1, h1 a, .itemName.originalTitle) {
+    padding-inline: 0 !important;
+    text-align: start !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    text-wrap: balance !important;
+  }
+  & .mainDetailButtons { grid-area: 1 / 2; }
+  & .itemMiscInfo-primary {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    flex-wrap: wrap;
+    row-gap: .35rem;
+  }
+  & .detailPagePrimaryContent,
+  & .detailPagePrimaryContent > .detailSection {
+    padding-top: 0 !important;
+  }
+  & .detailPagePrimaryContent > .detailSection > .detailSectionContent {
+    margin-top: 0 !important;
+    padding-block: .72rem .35rem !important;
+  }
+
+}
+
+/* 窄屏和触屏横向布局统一保留操作区到简介的距离。 */
+.layout-mobile #itemDetailPage:has(.mainDetailButtons .btnPlaystate:is([data-type="Series"], [data-type="Season"])) {
+  & .itemGenres:empty { display: none !important; }
+  & .detailPagePrimaryContent,
+  & .detailSectionContent { padding-top: 0 !important; }
+  & .detailSectionContent > .overview:not(.hide) {
+    margin-block: .55rem .3rem !important;
+  }
+  @media (width > 45em) {
+    /* 海报按视口定位，文字列按容器宽度缩进。补足两者的差值，避免长片名压到海报。 */
+    & .detailRibbon:has(.detailImageContainer .portraitCard) :is(.infoWrapper, .mainDetailButtons) {
+      margin-inline-start: 5vw !important;
+    }
+    & .nameContainer :is(h1, h1 a, .itemName.originalTitle) {
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    /* Jellyfin 在条目类型写入前测量行数。横向宽度不变，避免短文出现空的展开键。 */
+    & .detailSectionContent { padding-block: 0 !important; }
+    & .mainDetailButtons { margin-bottom: 0 !important; }
+  }
+}
+
 /* ---------- 4. 常用旋钮 ----------
    背景图亮度 --backdrop-visible · 每行几个 --my-media-cols · 封面间距 --card-pad-* / --grid-gap
    详情页紧凑度 --dt-logo / --dt-panel-pad · 玻璃 --glass-fill / --blur · 登录页动画 --login-anim */
@@ -6987,6 +7371,14 @@ body:has(#loginPage.hide) .backdropContainer {
   letter-spacing: .01em;
 }
 
+/* 标题和年份对齐到图片内边缘，跳过叠字、带菜单的页脚和搜图弹窗。 */
+:is(#indexPage, #itemDetailPage) .itemsContainer .cardBox-bottompadded > .cardText:not(.cardTextCentered) {
+  padding-inline: .5rem;
+}
+:is(#indexPage, #itemDetailPage) .itemsContainer .cardBox-bottompadded > .cardText-first {
+  padding-top: .12em;
+}
+
 /* ---------- 5. 卡片盒子与详情页面板（修复封面被放大、内容被糊） ---------- */
 
 /* Jellyfin 的卡片是：.cardContent 绝对定位 inset:0，封面用 background-size: cover。
@@ -7001,12 +7393,12 @@ body:has(#loginPage.hide) .backdropContainer {
   /* 唯一的高亮圈贴在封面边缘；阴影只负责层次，不能再画第二个白环/粉环。 */
   outline: 2px solid transparent;
   outline-offset: -.5em;
-  /* 常态不画框：上游 cardPadder 的 1px 投影也一并关掉，只有悬停才出现光晕。 */
+  /* 只让紧贴封面的描边过渡，避免在整张卡片上反复绘制模糊投影。 */
   box-shadow: none;
   /* 框里的图片悬停时会放大：按内圆角裁切（外半径 − .5em 边框 = 封面的 15px），
      放大只发生在框内，框、描边和下面的文字都不动。 */
   overflow: hidden;
-  transition: outline-color var(--dur-2) var(--ease), box-shadow var(--dur-3) var(--ease);
+  transition: outline-color var(--dur-1) var(--ease);
 }
 
 /* 封面之间的空隙全部来自 .cardBox 的三条外边距（核心 .6em / 1.2em / 1.8em），
@@ -7025,13 +7417,14 @@ body:has(#loginPage.hide) .backdropContainer {
   box-shadow: none;
 }
 
-.cardBox-bottompadded.cardBox > .cardScalable .cardImageContainer {
-  /* 常态与悬停始终使用同一条 3D 变换，并常驻合成层：进入/退出都不会在
-     「无变换」和「合成层」之间切换，避免鼠标移开时封面重栅格化闪一下。 */
-  transform: translateZ(0) scale(1);
-  backface-visibility: hidden;
-  will-change: transform;
-  transition: transform var(--dur-3) var(--ease);
+/* Modern 卡片只缩放图片。旧版卡片用下方伪元素承载背景，避免进度条跟着缩放。 */
+@media (hover: hover) and (pointer: fine) {
+  .card-hoverable > .cardBox-bottompadded > .cardScalable .cardContent .cardImageContainer > div > img {
+    transition: opacity var(--dur-2) var(--ease), transform var(--dur-3) var(--ease) !important;
+  }
+  .card-hoverable:hover > .cardBox-bottompadded > .cardScalable .cardContent .cardImageContainer > div > img {
+    transform: translateY(-2px) scale(1.055);
+  }
 }
 
 div.card {
@@ -7048,11 +7441,14 @@ div.card.card.card:is(:hover, :focus-within) > .cardBox.cardBox-bottompadded.car
   border-width: .5em !important;
   border-color: transparent !important;
   outline-color: var(--sakura) !important;
-  /* 辉光用负扩展收进 .5em，阴影的形状正好是封面本身（同为 15px 圆角），不会在外圈再画一个框 */
-  box-shadow: 0 14px 28px -.5em rgba(4, 3, 10, .5), 0 0 26px -.5em rgba(var(--primary-r), var(--primary-g), var(--primary-b), .12) !important;
+  box-shadow: none !important;
 }
 .card:hover > .cardBox-bottompadded.cardBox > .cardScalable::before {
   content: none !important;
+}
+/* 键盘焦点比悬停更亮，轮廓仍在封面边缘。 */
+div.card.card.card:has(:focus-visible) > .cardBox.cardBox-bottompadded.cardBox > .cardScalable {
+  outline-color: var(--sakura-pale) !important;
 }
 /* 操作按钮的容器必须在所有状态都透明，不能只写 :hover / :focus-within：
    核心给它的背景是 rgba(0,0,0,.5)，退出悬停的一瞬间选择器先失效、背景立刻变黑，
@@ -7060,16 +7456,95 @@ div.card.card.card:is(:hover, :focus-within) > .cardBox.cardBox-bottompadded.car
    背景 50% 黑 × opacity .424）。常驻透明后，退出的只剩按钮图标自身的淡出。 */
 .card .cardOverlayContainer {
   background: transparent !important;
+  transition: opacity var(--dur-1) var(--ease);
 }
 .cardOverlayButton :is(.material-icons, .MuiSvgIcon-root) {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .8));
+}
+/* 居中播放键沿用主题的透明底、强调色和双层阴影；
+   统一使用本地 Jellyfish Icons 的空心 play_arrow（兼容现代 MUI 实心 SVG 卡片），并在原尺寸上放大 20%。 */
+.cardOverlayContainer > .cardOverlayButton.cardOverlayFab-primary :is(.material-icons, .MuiSvgIcon-root) {
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .85)) drop-shadow(0 0 5px rgba(0, 0, 0, .5));
 }
-@media (hover: hover) and (pointer: fine) {
-  .card:hover > .cardBox-bottompadded.cardBox > .cardScalable .cardImageContainer {
-    transform: translateZ(0) scale(1.05);
+.cardOverlayContainer > .cardOverlayButton.cardOverlayFab-primary > .material-icons.play_arrow {
+  font-size: 2.004em !important;
+  line-height: 1;
+}
+.cardOverlayContainer > .cardOverlayButton.cardOverlayFab-primary:has(> .MuiSvgIcon-root) > .MuiSvgIcon-root {
+  visibility: hidden !important;
+  pointer-events: none;
+}
+.cardOverlayContainer > .cardOverlayButton.cardOverlayFab-primary:has(> .MuiSvgIcon-root)::before {
+  content: "\e037";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Jellyfish Icons';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 2.004em;
+  line-height: 1;
+  letter-spacing: normal;
+  color: inherit;
+  background: transparent !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .85)) drop-shadow(0 0 5px rgba(0, 0, 0, .5));
+  -webkit-font-smoothing: antialiased;
+  pointer-events: none;
+}
+/* 已看、收藏和更多直接叠在封面上。悬停只变色，键盘焦点保留轮廓。 */
+.layout-desktop .card-hoverable .cardOverlayContainer > .cardOverlayButton-br:not(:empty) {
+  margin: 0 .32em .42em;
+}
+.card .cardOverlayButton-br :is(.cardOverlayButton, .material-icons, .MuiSvgIcon-root) {
+  background: transparent !important;
+  box-shadow: none;
+  text-shadow: none;
+  filter: none;
+}
+.layout-desktop .card-hoverable .cardOverlayButton-br .cardOverlayButton {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 !important;
+  border-radius: var(--radius-s) !important;
+  color: var(--ui-text);
+  transition: color var(--dur-1) var(--ease);
+}
+.layout-desktop .card-hoverable .cardOverlayButton-br .cardOverlayButton:is(:hover, :focus-visible) {
+  color: var(--sakura-pale);
+}
+/* 悬停层由四边定位确定尺寸。按海报实际宽高调整控件，兼顾窄海报和横向剧照。 */
+.layout-desktop .card-hoverable .cardOverlayContainer {
+  container: card-controls / size;
+}
+@container card-controls (width < 126px) or (height < 146px) {
+  .layout-desktop .card-hoverable .cardOverlayContainer > .cardOverlayButton-br:not(:empty) {
+    margin: 0 5px 7px;
+  }
+  .layout-desktop .card-hoverable .cardOverlayButton-br .cardOverlayButton {
+    width: clamp(24px, 33cqw - 4px, 30px);
+    height: 30px;
+  }
+  .layout-desktop .card-hoverable .cardOverlayButton-br :is(.material-icons, .MuiSvgIcon-root) {
+    font-size: 18px !important;
   }
 }
-
+/* 原生播放键高 3em，悬停时会放大到 1.4 倍。矮卡片给底部操作键和进度条留位。 */
+@container card-controls (height < calc(5.5em + 104px)) {
+  .cardOverlayContainer > .cardOverlayFab-primary:has(~ .cardOverlayButton-br:not(:empty)) {
+    --play-room: calc(100cqh - var(--controls-space, 52px));
+    font-size: min(130%, var(--play-room) / 3);
+    top: min(50%, var(--play-room) - 1.5em);
+    transform: none;
+  }
+}
+@container card-controls (height < 146px) {
+  .cardOverlayContainer > .cardOverlayFab-primary { --controls-space: 46px; }
+}
 /* 触屏没有悬停：按下时给同一圈樱色描边作反馈（不改尺寸） */
 @media (hover: none) {
   .card:active > .cardBox-bottompadded.cardBox > .cardScalable {
@@ -7086,6 +7561,12 @@ div.card.card.card:is(:hover, :focus-within) > .cardBox.cardBox-bottompadded.car
 }
 
 /* ---------- 6. 下半页与分区间距 ---------- */
+
+/* 只有网页补丁能跟随键盘焦点移动横排时，才限制演员、推荐和分集卡片的横向溢出。
+   clip 不创建第二个滚动容器，仍由 Jellyfin 负责横向滚动。 */
+.layout-desktop #itemDetailPage[data-jf-rails] .detailPageSecondaryContainer {
+  overflow-x: clip;
+}
 
 /* 「更多来自」「演职人员」直接延续详情页背景，不再铺一整块额外的深色底。 */
 .layout-desktop #itemDetailPage .detailPageSecondaryContainer {
@@ -7134,26 +7615,151 @@ div.card.card.card:is(:hover, :focus-within) > .cardBox.cardBox-bottompadded.car
   margin-top: var(--dt-section-gap) !important;
 }
 
-/* 季度页剧集行：静态中性玻璃色，不在长列表的每一行做 backdrop-filter。
-   悬停只改背景/边线/阴影，不做上游的 translate:-3px，避免整行显得跳动。 */
+/* 剧集行的投影和尺寸保持不变。悬停与键盘焦点只淡入一层薄底色。 */
 .layout-desktop #itemDetailPage #childrenContent .listItem {
   margin-block: 6px !important;
   border: 1px solid var(--glass-line);
   border-radius: var(--radius-m) !important;
   background: var(--glass-fill) !important;
-  box-shadow: 0 5px 18px rgba(4, 3, 10, .14);
+  box-shadow: 0 5px 18px rgba(4, 3, 10, .14) !important;
   translate: none !important;
-  transition: background-color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease) !important;
+  transition: none !important;
 }
-.layout-desktop #itemDetailPage #childrenContent .listItem:hover {
-  border-color: rgba(var(--primary-r), var(--primary-g), var(--primary-b), .28);
+.layout-desktop #itemDetailPage #childrenContent .listItem:not([data-type="Episode"]):is(:hover, :focus-within) {
   background: var(--glass-fill-strong) !important;
-  box-shadow: 0 8px 24px rgba(4, 3, 10, .24) !important;
-  translate: none !important;
+  border-color: rgba(var(--primary-r), var(--primary-g), var(--primary-b), .28);
+}
+.layout-desktop #itemDetailPage #childrenContent .listItem[data-type="Episode"] {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(108deg, rgba(var(--rose), .18), rgba(var(--rose), .045) 53%, rgba(var(--moon-rgb), .10));
+    box-shadow: inset 0 0 0 1px rgba(var(--rose), .41);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-1) var(--ease);
+  }
+  & .listItemBodyText:not(.secondary) { transition: color var(--dur-1) var(--ease); }
+  &:has(:focus-visible) {
+    &::before { opacity: 1; }
+    & .listItemBodyText:not(.secondary) { color: var(--sakura-pale); }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover::before { opacity: 1; }
+    &:hover .listItemBodyText:not(.secondary) { color: var(--sakura-pale); }
+  }
 }
 .layout-desktop #itemDetailPage #childrenContent .listItem .listItem-overview {
   color: var(--ui-text-dim);
   line-height: 1.65;
+}
+
+/* 连续字符会撑大剧照下方的简介，连同旁边的普通段落一起被截断。 */
+html:not(.layout-tv) #childrenContent .listItem[data-type="Episode"] :is(.listItem-overview, .listItem-bottomoverview) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 番剧选集按剧照比例展示，标题、时长和操作相对于同一行居中。 */
+html:not(.layout-tv) #childrenContent .listItem[data-type="Episode"] .listItem-content {
+  align-items: center !important;
+}
+html:not(.layout-tv) #childrenContent .listItem[data-type="Episode"] .listItemImage-large {
+  width: clamp(9rem, 15vw, 16rem) !important;
+  height: auto;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9;
+}
+html:not(.layout-tv) #childrenContent .listItem[data-type="Episode"] .listItemBodyText:not(.secondary) {
+  color: var(--ui-text);
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+html:not(.layout-tv) #childrenContent .listItem[data-type="Episode"] .listItemMediaInfo {
+  margin-top: .22em;
+  font-size: .88em;
+  line-height: 1.4;
+  color: var(--ui-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+html:not(.layout-tv) #childrenContent .listItem[data-type="Episode"] .listItemImageButton {
+  background: var(--tile-fill) !important;
+  color: var(--sakura-pale) !important;
+  border-radius: 50% !important;
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+  transition: opacity var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+html:not(.layout-tv) #childrenContent .listItem[data-type="Episode"] .listItemImageButton:focus-visible {
+  opacity: 1 !important;
+}
+html:not(.layout-tv) #childrenContent .listItem[data-type="Episode"] .listItemImageButton:is(:hover, :focus-visible) {
+  background: var(--sakura) !important;
+  color: var(--text-color) !important;
+  transform: none;
+}
+html:not(.layout-tv) #childrenContent .listItem[data-type="Episode"] .listItemImage::before { content: none !important; }
+
+.layout-mobile #itemDetailPage #childrenContent .listItem[data-type="Episode"] {
+  margin-inline: 0 !important;
+  padding: .7rem 0 !important;
+  border-radius: 0 !important;
+  translate: none !important;
+  box-shadow: none !important;
+}
+.layout-mobile #childrenContent .listItem[data-type="Episode"] + .listItem[data-type="Episode"] {
+  border-top: 1px solid var(--ui-border) !important;
+}
+.layout-mobile #itemDetailPage #childrenContent .listItem[data-type="Episode"] .listItemImage-large {
+  width: clamp(6.2rem, 28vw, 12rem) !important;
+}
+.layout-mobile #itemDetailPage #childrenContent .listItem[data-type="Episode"] .listItemBody {
+  padding-block: 0;
+}
+html:not(.layout-tv) #childrenContent .listItem[data-type="Episode"] .listItemMediaInfo:not(.hide, [hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+}
+.layout-mobile #childrenContent .listItem[data-type="Episode"] .listItemImageButton {
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+}
+
+/* 50em 时原生的两条规则会同时隐藏简介。窄栏用剧照下方的一份，保留全文。 */
+@media (min-width: 50em) and (max-width: 64em) {
+  html:not(.layout-tv) #childrenContent .listItem[data-type="Episode"] > .listItem-bottomoverview:not(:empty, .hide, [hidden]) {
+    display: block !important;
+  }
+  html:not(.layout-tv) #childrenContent .listItem[data-type="Episode"]:has(> .listItem-bottomoverview:not(:empty, .hide, [hidden])) .listItem-overview {
+    display: none !important;
+  }
+}
+
+/* 桌面浏览器贴边窄窗：给标题留一整列，四个操作移到下一行。 */
+@media (max-width: 34em) {
+  html.layout-desktop #childrenContent .listItem[data-type="Episode"] {
+    & .listItem-content {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      row-gap: .35rem;
+    }
+    & .listItemImage-large {
+      width: clamp(6rem, 28vw, 9rem) !important;
+      margin: 0;
+    }
+    & .listItemBody { padding-block: 0; }
+    & .listViewUserDataButtons {
+      grid-column: 1 / -1;
+      justify-content: flex-end;
+    }
+  }
 }
 
 /* ---------- 7. 外壳：顶栏、抽屉、菜单、对话框、提示 ---------- */
@@ -7187,7 +7793,7 @@ body:not(.dashboardDocument) .MuiDrawer-paper .MuiListItemButton-root.Mui-select
 /* 对话框与动作面板（卡片上「…」弹出的就是 .dialog.actionSheet）：
    整个对话框一块玻璃，头/身/脚不再各叠一层底色 —— 上游头尾是 26% 樱色 + 再模糊一次。 */
 .dialog {
-  background: var(--glass-sheen), var(--glass-fill-strong) !important;
+  background: var(--satin), var(--glass-fill-strong) !important;
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-line);
@@ -7219,6 +7825,128 @@ body:not(.dashboardDocument) .MuiDrawer-paper .MuiListItemButton-root.Mui-select
   }
 }
 
+/* 窄屏或矮窗口下，Jellyfin 会把 .dialog-fullscreen-lowres 铺满窗口。
+   播放错误等单按钮提示、删除确认和图片编辑工具保持居中。搜图和电视端仍用全屏。 */
+.dialog-small:has(.imageEditor-buttons, .uploadItemImageForm),
+.dialog-fullscreen-lowres:has(.btnOption.button-delete, .btnOption:only-child) {
+  position: relative !important;
+  inset: auto !important;
+  box-sizing: border-box;
+  border-radius: var(--radius-l) !important;
+}
+
+/* 大窗口沿用原生的 60% × 80%，小窗口四周留出间距。 */
+.dialog-small:has(.imageEditor-buttons, .uploadItemImageForm) {
+  width: clamp(60%, 52rem, 92%) !important;
+  height: clamp(80%, 36rem, 92%) !important;
+}
+.dialog-small:has(.uploadItemImageForm) {
+  max-width: 38rem;
+}
+
+/* 搜图窗口没有 .formDialog，补齐纵向布局，让返回按钮固定、结果单独滚动。 */
+.dialog-small:has(.availableImagesList) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+  border-radius: 0 !important;
+}
+
+/* 搜图卡片按可用空间减少列数，窄屏保留两列。分辨率和语言共用一个文本节点，
+   空间不足时允许换行，并让同一排的下载按钮底部对齐。 */
+.dialog-small .availableImagesList > .imageEditorCard {
+  min-width: min(12em, 50%);
+  display: flex;
+  flex-direction: column;
+}
+/* 仅标出图片所在的卡片，避免覆盖画面或改变分辨率、语言和下载键的位置。 */
+.imageEditorCard .cardBox:has(a.cardImageContainer:hover:not(:focus-visible)) {
+  outline: 1px solid rgba(var(--rose), .55) !important;
+  outline-offset: 1px;
+}
+.imageEditorCard a.cardImageContainer:focus-visible {
+  outline: 2px solid var(--sakura-pale) !important;
+  outline-offset: -2px;
+}
+.dialog-small .availableImagesList :is(.cardBox, .cardFooter) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+.dialog-small .availableImagesList .cardText-secondary {
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.dialog-small .availableImagesList .cardText:has(> .btnDownloadRemoteImage) {
+  margin-top: auto;
+}
+
+.dialog-small > .formDialogContent:has(.imageEditor-buttons, .availableImagesList, .uploadItemImageForm),
+.dialog-fullscreen-lowres:has(.btnOption.button-delete, .btnOption:only-child) > .formDialogContent {
+  height: auto !important; /* 取消上游的 -webkit-fill-available */
+  min-height: 0;
+}
+.dialog-small .dialogContentInner:has(.imageEditor-buttons, .availableImagesList, .uploadItemImageForm) {
+  padding-bottom: 1.5em; /* 图片工具没有需要预留 20em 的悬浮页脚 */
+}
+
+/* 单按钮提示与删除确认共用尺寸。无标题时收起标题栏，长消息只滚动正文。 */
+.dialog-fullscreen-lowres:has(.btnOption.button-delete, .btnOption:only-child) {
+  width: min(28rem, 92%) !important;
+  height: auto !important;
+  max-height: calc(100% - 2rem);
+  overflow-wrap: anywhere;
+}
+.dialog-fullscreen-lowres:has(.btnOption.button-delete, .btnOption:only-child) > .formDialogHeader:has(> .formDialogHeaderTitle.hide) {
+  display: none;
+}
+.dialog-fullscreen-lowres:has(.btnOption.button-delete, .btnOption:only-child) > :is(.formDialogHeader, .formDialogFooter) {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: .5em;
+}
+.dialog-fullscreen-lowres:has(.btnOption:only-child) .formDialogHeaderTitle {
+  margin: .4em 0 !important;
+  font-size: 1.35em;
+}
+
+/* 只处理带有删除操作的确认框。常态就能区分两种操作，按钮位置不变。 */
+.dialog-fullscreen-lowres:has(.btnOption.button-delete) .btnOption {
+  min-height: 42px;
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+.dialog-fullscreen-lowres:has(.btnOption.button-delete) .btnOption.button-cancel {
+  background: var(--ui-surface) !important;
+  color: var(--ui-text) !important;
+  box-shadow: inset 0 0 0 1px var(--glass-line) !important;
+}
+.dialog-fullscreen-lowres:has(.btnOption.button-delete) .btnOption.button-cancel:is(:hover, :focus-visible) {
+  background: var(--ui-surface-hover) !important;
+}
+.dialog-fullscreen-lowres .btnOption.button-delete {
+  background: var(--danger-soft) !important;
+  color: var(--danger-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--danger-line) !important;
+}
+.dialog-fullscreen-lowres .btnOption.button-delete:is(:hover, :focus-visible) {
+  background: var(--danger-fill) !important;
+  color: var(--text-color) !important;
+}
+
+/* 主题的背景模糊使播放信息面板自成一层。让整块面板高于透明的
+   .osdHeader（z-index: 1），使右上角的关闭按钮能收到点击。 */
+body > .playerStats:not(.playerStats-tv) {
+  z-index: 2;
+  box-sizing: border-box;
+  min-width: min(22em, 100vw - 3em);
+  max-width: min(34em, 100vw - 3em);
+}
+
 /* 提示条 / 「下一集」弹层 / 拖动进度时的气泡：同一块实底玻璃，去掉上游的硬黑投影字。
    气泡不加描边：章节缩略图版的气泡是透明的（上游 :has 规则），描边会框出一个空盒。 */
 .toastVisible,
@@ -7235,6 +7963,27 @@ body:not(.dashboardDocument) .MuiDrawer-paper .MuiListItemButton-root.Mui-select
 
 /* ---------- 8. 控件：按钮、输入框、进度条、A-Z 条 ---------- */
 
+/* 只在键盘导航时标识焦点。对话框关闭键同样可见。 */
+.dialog .btnOption:focus-visible,
+.dialog .paper-icon-button-light:focus-visible,
+.playerStats .playerStats-closeButton:focus-visible,
+#loginPage button.emby-button:focus-visible,
+.mainDetailButtons .detailButton:focus-visible,
+#childrenContent .listItem[data-type="Episode"] :is(.listItemButton, .listItemImageButton):focus-visible,
+body:not(.dashboardDocument) .MuiAppBar-root .MuiButtonBase-root:focus-visible,
+.card .cardOverlayButton:focus-visible,
+#indexPage .sectionTitleTextButton:focus-visible {
+  outline: 2px solid var(--sakura-pale) !important;
+  outline-offset: 2px;
+}
+
+/* 标题在截断容器里，使用下划线表示焦点，防止轮廓被裁去。 */
+.card .cardText > .textActionButton:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--sakura);
+  text-underline-offset: .15em;
+}
+
 /* 悬停不移动：上游给 .raised 加 translateY(-2px)、给扁平按钮加 scale(1.1)，
    这里只留投影/亮度变化（不参与布局，也不让图标发虚）。 */
 .fab:hover,
@@ -7242,9 +7991,11 @@ body:not(.dashboardDocument) .MuiDrawer-paper .MuiListItemButton-root.Mui-select
   transform: none !important;
   box-shadow: 0 6px 20px rgba(4, 3, 10, .3), 0 0 16px rgba(var(--primary-r), var(--primary-g), var(--primary-b), .18) !important;
 }
-.button-flat:hover,
-.button-link:hover {
+/* 上游会放大所有链接。搜图结果也是链接，缩略图和背景图须保持原色、原尺寸。 */
+:is(.button-flat, .button-link):hover {
   transform: none;
+}
+:is(.button-flat, .button-link):hover:not(.cardImageContainer) {
   filter: brightness(1.15);
   transition: filter var(--dur-1) var(--ease);
 }
@@ -7267,7 +8018,7 @@ body:not(.dashboardDocument) .MuiDrawer-paper .MuiListItemButton-root.Mui-select
 .itemProgressBarForeground,
 .playbackProgress > div,
 .mdl-slider-background-lower {
-  background: linear-gradient(90deg, var(--sakura), var(--sakura-pale)) !important;
+  background: var(--sakura-progress) !important;
 }
 .itemProgressBar {
   border-radius: 999px;
@@ -7282,7 +8033,34 @@ body:not(.dashboardDocument) .MuiDrawer-paper .MuiListItemButton-root.Mui-select
   transform: none;
 }
 
-/* ---------- 9. 动效：页面进入只用 opacity ---------- */
+/* ---------- 9. 动效 ---------- */
+/* 保持按钮的点击范围，按下时只收紧图标。松手后按常规时长恢复。 */
+#itemDetailPage .mainDetailButtons .detailButton,
+#childrenContent .listItem[data-type="Episode"] .listItemButton {
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease) !important;
+}
+@media all {
+  html:not(.layout-tv) :is(
+    #itemDetailPage .mainDetailButtons .detailButton,
+    #childrenContent .listItem[data-type="Episode"] :is(.listItemButton, .listItemImageButton),
+    .card .cardOverlayButton
+  ) {
+    & :is(.material-icons, .MuiSvgIcon-root) {
+      /* 收藏、已看等状态色应立即更新。 */
+      transition: scale var(--dur-1) var(--ease);
+    }
+    &:active:not(:disabled, [aria-disabled="true"]) :is(.material-icons, .MuiSvgIcon-root) {
+      scale: .9;
+      transition-duration: var(--dur-press);
+    }
+  }
+
+  /* 懒加载完成后沿用原生触发时机，只在图片层淡入。 */
+  :is(#indexPage, #itemDetailPage) :is(.cardImageContainer, .listItemImage).lazy-image-fadein-fast {
+    animation: yk-fade var(--dur-2) var(--ease);
+  }
+}
+
 /* 上游详情页是 1.5s 的上滑淡入 + logo 弹跳（transform），桌面排版又必须把它们关掉；
    统一换成一个只动透明度的短淡入，所有布局一致。 */
 @keyframes yk-fade { from { opacity: 0; } }
@@ -7414,6 +8192,7 @@ html #loginPage button.emby-button[type="button"].btnCancel span::after {
 }
 html #loginPage button.emby-button[type="button"].btnQuick span::after {
   content: "\5feb\901f\8fde\63a5" !important;       /* 快速连接 */
+  font-size: 1rem !important;
   color: inherit !important;                       /* 上游写死深色字，配淡紫底读不清 */
 }
 
@@ -7460,6 +8239,33 @@ html #loginPage :is(.btnQuick, .btnForgotPassword, .btnManual, .btnSelectServer)
   box-shadow: 0 0 18px rgba(var(--moon-rgb), .22) !important;
 }
 
+/* 登录辅助入口仍按原顺序单列排列。 */
+html #loginPage .readOnlyContent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .55rem;
+  padding-top: .5rem !important;
+}
+html #loginPage .readOnlyContent > button.emby-button {
+  box-sizing: border-box;
+  min-height: 42px;
+  margin: 0 !important;
+  white-space: normal;
+}
+html #loginPage .readOnlyContent > :is(.btnForgotPassword, .btnSelectServer) {
+  background: var(--ui-surface) !important;
+  border-color: var(--glass-line);
+  font-size: .875rem;
+}
+html #loginPage .readOnlyContent > :is(.btnForgotPassword, .btnSelectServer):is(:hover, :focus-visible) {
+  background: var(--ui-surface-hover) !important;
+  border-color: var(--ui-border-hover);
+  box-shadow: none !important;
+}
+html #loginPage .loginDisclaimerContainer:has(> .loginDisclaimer:empty) {
+  display: none;
+}
+
 /* 头像：圆形，悬停/聚焦一圈樱色辉光。卡片通用的方形悬停描边在这里不适用（曲率不一致），关掉。 */
 #loginPage .cardBox-bottompadded.cardBox > .cardScalable {
   outline: 0 none !important;
@@ -7484,6 +8290,16 @@ body:has(#loginPage:not(.hide)) .formDialogHeader {
   margin-left: 0 !important;
 }
 
+/* 移动端和低刷新设备使用同一张静态壁纸，省去两倍视口高的花瓣层。 */
+@media (hover: none), (update: slow) {
+  body:has(#loginPage:not(.hide)) .backdropContainer {
+    height: 100vh;
+    height: 100dvh;
+    animation: none;
+  }
+  #loginPage::before { content: none; }
+  html #loginPage .padded-left.padded-right.padded-bottom-page::before { animation: none; }
+}
 /* ---------- 11. 手机与触屏 ---------- */
 /* 窄屏判断一律看真实屏宽；顶栏让开刘海与圆角屏。上游的悬浮顶栏选择器本身带 :has，
    不支持 :has 的引擎两边一起失效，退回 Jellyfin 原生贴边顶栏，无需另写兜底。 */
@@ -7524,7 +8340,7 @@ body:has(#loginPage:not(.hide)) .formDialogHeader {
 /* 悬浮顶栏：按钮常态克制，悬停与当前页使用淡樱色而不是整块高亮。 */
 body:not(.dashboardDocument) .MuiAppBar-root :is(.MuiButtonBase-root, .MuiIconButton-root) {
   border-radius: var(--radius-s);
-  transition: color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease);
+  transition: color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease);
 }
 body:not(.dashboardDocument) .MuiAppBar-root :is(.MuiButtonBase-root, .MuiIconButton-root):is(:hover, :focus-visible) {
   background-color: var(--accent-tint);
@@ -7578,7 +8394,7 @@ body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-root:is([aria-current="p
   padding: 2px 9px;
   border: 1px solid var(--glass-line);
   border-radius: 999px;
-  background: rgba(12, 10, 20, .48);
+  background-color: rgba(12, 10, 20, .48);
   color: rgba(247, 242, 248, .78);
   font-size: .82rem;
   line-height: 1.2;
@@ -7588,6 +8404,16 @@ body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-root:is([aria-current="p
 #itemDetailPage .itemMiscInfo-primary .mediaInfoCriticRating {
   color: var(--sakura-pale);
 }
+/* 保留原生新鲜度图标，给图标和百分比各自留出空间。 */
+#itemDetailPage .itemMiscInfo-primary .mediaInfoCriticRating {
+  padding-inline-start: 2.2em;
+  background-position: left .65em center;
+  background-size: auto 1.15em;
+}
+[dir="rtl"] #itemDetailPage .itemMiscInfo-primary .mediaInfoCriticRating {
+  background-position: right .65em center;
+}
+
 /* 信息行里的外链胶囊（Bangumi / TMDB，由 patch/item-links.js 插入）：
    几何沿用上面那条 .mediaInfoItem（同高、同圆角、同底色），这里只补「像按钮」的那部分。
    悬停只动颜色，不动 border-width / padding，行高与换行都不会跳。 */
@@ -7600,8 +8426,8 @@ body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-root:is([aria-current="p
               color var(--dur-1) var(--ease);
 }
 #itemDetailPage .itemMiscInfo-primary .mediaInfoItem-link:is(:hover, :focus-visible) {
-  border-color: rgba(var(--primary-r), var(--primary-g), var(--primary-b), .45);
-  background: rgba(12, 10, 20, .66);
+  border-color: var(--ui-border-hover);
+  background: var(--accent-surface);
   color: var(--ui-text);
 }
 #itemDetailPage .itemMiscInfo-primary .mediaInfoItem-link:focus-visible {
@@ -7636,6 +8462,30 @@ body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-root:is([aria-current="p
   box-shadow: 0 4px 12px rgba(4, 3, 10, .3);
 }
 .itemProgressBar { height: 4px; }
+
+/* 续播进度。Modern 的组件与旧卡片的进度条保持同色、同高，
+   在图片圆角内收一格，短进度不会被裁掉。保留两种组件原生的百分比计算。 */
+.cardScalable .cardImageContainer > :is(.itemLinearProgress, .innerCardFooterClear) {
+  inset-inline: 11px;
+  bottom: 8px;
+  width: auto;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .36);
+  pointer-events: none;
+}
+.cardScalable .cardImageContainer > .itemLinearProgress,
+.cardScalable .innerCardFooterClear > .itemProgressBar {
+  height: 4px;
+  background: var(--art-shade) !important;
+}
+.cardScalable .itemLinearProgress > .MuiLinearProgress-bar,
+.cardScalable .innerCardFooterClear > .itemProgressBar > .itemProgressBarForeground {
+  background: var(--sakura-progress) !important;
+  border-radius: inherit;
+}
+.cardScalable:has(.itemLinearProgress, .innerCardFooterClear) .cardOverlayButton-br {
+  bottom: 8px;
+}
 
 /* 剧集行与媒体信息块：海报、正文、操作图标沿用同一圆角体系。 */
 #itemDetailPage #childrenContent .listItem :is(.listItemImage, .listItemImageContainer) {
@@ -7694,6 +8544,1351 @@ body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-root:is([aria-current="p
   }
   #indexPage #homeTab a.homeLibraryButton.raised.emby-button { height: 3.5rem; }
   body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root { border-radius: 18px; }
+}
+
+/* ---------- 13. 桌面悬浮滚动条 ----------
+   无网页补丁、手机、窄屏触控和高对比模式继续使用原生滚动条。
+   保留原生轨道的宽度，只在同方向的悬浮条就绪后隐藏原生颜色。 */
+html.layout-desktop:not(.layout-mobile, .layout-tv) { --jf-scrollbars: 1; }
+[data-jf-scroll-host] { position: relative; }
+/* 首页不显示自定义或原生滚动条，仍保留滚轮、触控板、箭头与键盘滚动。 */
+html.layout-desktop:not(.layout-mobile, .layout-tv):has(#indexPage:not(.hide)) {
+  scrollbar-width: none;
+}
+html.layout-desktop:not(.layout-mobile, .layout-tv):has(#indexPage:not(.hide))::-webkit-scrollbar {
+  display: none;
+}
+html.layout-desktop:not(.layout-mobile, .layout-tv) #indexPage .emby-scroller {
+  scrollbar-width: none;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+html.layout-desktop:not(.layout-mobile, .layout-tv) #indexPage .emby-scroller::-webkit-scrollbar {
+  display: none;
+}
+#indexPage [data-jf-scroll-row="transform"] { overflow-x: clip; }
+html[data-jf-scroll-page], [data-jf-scroll-row] {
+  scrollbar-color: transparent transparent;
+}
+html[data-jf-scroll-page]::-webkit-scrollbar-thumb,
+[data-jf-scroll-row]::-webkit-scrollbar-thumb { background: transparent; }
+
+.jf-scroll {
+  --rail-ink: rgba(217, 194, 222, .20);
+  --rail-glint: rgba(var(--primary-r), var(--primary-g), var(--primary-b), .30);
+  position: absolute;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: auto;
+  user-select: none;
+  touch-action: none;
+  cursor: pointer;
+  border-radius: 99px;
+  transition: opacity var(--dur-3) var(--ease);
+}
+.jf-scroll:is(.jf-scroll-active, :hover, .jf-scroll-drag) {
+  opacity: 1;
+  transition-duration: var(--dur-1);
+}
+.jf-scroll-y {
+  position: fixed;
+  z-index: 1050;
+  width: 14px;
+  inset-inline-end: 0;
+}
+/* 10px 命中区内只画一根细线，短行程时滑块不会盖住整行标题。 */
+.jf-scroll-x { height: 10px; }
+.jf-scroll::before, .jf-scroll-thumb::before {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+}
+.jf-scroll::before {
+  background: var(--rail-ink);
+  box-shadow: 0 0 0 1px rgba(9, 6, 18, .28);
+}
+.jf-scroll-thumb {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.jf-scroll-y .jf-scroll-thumb { width: 100%; }
+.jf-scroll-x .jf-scroll-thumb { height: 100%; }
+.jf-scroll-y::before { inset: 0 5.5px; }
+.jf-scroll-x::before {
+  inset: 4.5px 0;
+  background: rgba(234, 214, 235, .14);
+  box-shadow: none;
+}
+.jf-scroll-thumb::before {
+  box-shadow: 0 0 0 1px rgba(18, 10, 30, .34), 0 0 9px var(--rail-glint);
+  transition: transform var(--dur-1) var(--ease);
+}
+.jf-scroll-y .jf-scroll-thumb::before {
+  inset: 0 4.5px;
+  background: linear-gradient(var(--sakura-pale), var(--sakura) 54%, #d9afe8);
+}
+.jf-scroll-x .jf-scroll-thumb::before {
+  inset: 3.5px 0;
+  background: linear-gradient(90deg, rgba(207, 178, 209, .55), rgba(242, 184, 204, .69) 55%, rgba(239, 204, 219, .59));
+  box-shadow: none;
+}
+.jf-scroll-y:is(:hover, .jf-scroll-drag) .jf-scroll-thumb::before {
+  transform: scaleX(1.45);
+}
+.jf-scroll-x:is(:hover, .jf-scroll-drag) .jf-scroll-thumb::before {
+  transform: scaleY(1.25);
+}
+.jf-scroll-drag,
+[data-jf-scroll-row][data-jf-dragging],
+[data-jf-scroll-row][data-jf-dragging] * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+[data-jf-dragging] > .animatedScrollX { transition: none !important; }
+.jf-scroll-number:not(:empty) {
+  position: absolute;
+  inset-inline-end: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 25px;
+  padding: 4px 5px;
+  box-sizing: border-box;
+  color: var(--sakura-pale);
+  background: #271a2f;
+  border: 1px solid var(--rail-glint);
+  border-radius: 9px;
+  font: 650 11px/1.35 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  letter-spacing: .02em;
+}
+body:has(.dialog[open], .MuiModal-root:not([aria-hidden="true"]), #videoOsdPage:not(.hide)) .jf-scroll {
+  visibility: hidden;
+}
+@media (forced-colors: active), (hover: none) and (pointer: coarse) {
+  .jf-scroll { display: none; }
+}
+/* ---------- 14. 樱夜 · 详情与片单 ---------- */
+/* 只在首屏绘制氛围光，避免给很长的季详情分配整页的背景层。
+   枝绘由构建脚本内联。它落在操作区上方，跟随正文离开视口。 */
+.layout-desktop #itemDetailPage .detailPageWrapperContainer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -4rem 0 auto;
+  height: min(49rem, 92vh);
+  background:
+    radial-gradient(ellipse 36% 62% at 11% 32%, rgba(var(--rose), .19), transparent),
+    radial-gradient(ellipse 42% 50% at 92% 12%, rgba(var(--moon-rgb), .17), transparent),
+    linear-gradient(168deg, rgba(28, 17, 42, .42), transparent 72%);
+}
+@media (min-width: 60em) {
+  .layout-desktop #itemDetailPage .detailPageWrapperContainer::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -1.75rem 0 auto auto;
+    width: min(39vw, 32rem);
+    height: 11.6rem;
+    background: var(--sakura-branch, none) right top / contain no-repeat;
+    opacity: .63;
+  }
+}
+#itemDetailPage .detailImageContainer .cardScalable::after,
+#itemDetailPage #childrenContent .listItemImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 243, 250, .24), inset 0 1px 0 rgba(255, 249, 244, .28);
+  background: linear-gradient(133deg, rgba(255, 249, 246, .13), transparent 23%);
+}
+#itemDetailPage .nameContainer h1 {
+  color: #fffbff;
+  text-shadow: 0 2px 4px rgba(13, 7, 23, .62), 0 5px 30px rgba(var(--rose), .14);
+}
+#itemDetailPage .nameContainer .itemName:is(.subtitle, .originalTitle) {
+  color: #e6cddd;
+}
+.layout-desktop #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay) {
+  color: #f2e4ee;
+  border-radius: 1.1rem;
+}
+.layout-desktop #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):is(:hover,:focus-visible) {
+  color: var(--sakura-pale);
+  background-color: var(--sakura-a) !important;
+}
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay {
+  background: var(--silk-pink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 253, 255, .44), 0 5px 20px rgba(var(--rose), .26) !important;
+}
+/* MaterialSymbolsRounded 的 play_arrow 字形高 52%（shuffle/more_vert 66%）。
+   用 transform 补齐视觉高度，既不撑大按钮热区，也不影响按下时的 scale 反馈。 */
+#itemDetailPage .mainDetailButtons .btnPlay .detailButton-icon.play_arrow {
+  transform: scale(1.27);
+}
+#itemDetailPage .itemMiscInfo-primary .mediaInfoItem-link {
+  background-color: rgba(var(--moon-rgb), .105);
+  border-color: rgba(var(--moon-rgb), .32);
+  color: #e4dbff;
+}
+#itemDetailPage .itemMiscInfo-primary .mediaInfoItem-link .material-icons { color: #d8bdff; }
+#itemDetailPage .itemMiscInfo-primary .mediaInfoItem-link:is(:hover,:focus-visible) {
+  color: var(--sakura-pale);
+  border-color: var(--sakura);
+  background: rgba(var(--rose), .18);
+}
+#itemDetailPage .itemMiscInfo-primary .starRatingContainer,
+#itemDetailPage .listItemMediaInfo .starRatingContainer {
+  color: #ffe1a9;
+  font-weight: 650;
+}
+#itemDetailPage .itemMiscInfo-primary .starRatingContainer {
+  background: rgba(234, 166, 68, .115);
+  border-color: rgba(255, 211, 145, .27);
+}
+#itemDetailPage .listItemMediaInfo .endsAt { opacity: .78; }
+
+/* 行的尺寸、操作与焦点位置不随选中或悬停而改变。 */
+.layout-desktop #itemDetailPage #childrenContent .listItem[data-type="Episode"] {
+  border-color: rgba(238, 223, 255, .15);
+  background:
+    linear-gradient(115deg, rgba(var(--moon-rgb), .105), transparent 45%),
+    var(--satin), rgba(18, 14, 29, .84) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 239, 247, .045), 0 6px 22px rgba(6, 2, 12, .23) !important;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: 27%;
+    inset-inline-start: 0;
+    width: 3px;
+    border-radius: 4px;
+    background: linear-gradient(var(--sakura-pale), var(--sakura) 60%, rgb(var(--moon-rgb)));
+    box-shadow: 1px 0 12px rgba(var(--rose), .28);
+    pointer-events: none;
+    opacity: 0;
+    transform: scaleY(.45);
+    transition: opacity var(--dur-1) var(--ease), transform var(--dur-2) var(--ease);
+  }
+  &:is([data-jf-reading], :focus-within)::after { opacity: 1; transform: none; }
+  &[data-jf-reading]::before { opacity: .78; }
+  &[data-jf-reading] .listItemBodyText:not(.secondary) { color: var(--sakura-pale); }
+  & .listItem-overview { color: rgba(249, 241, 252, .77); }
+  & .listItemMediaInfo { color: #d6c9db; }
+  & .listItemBodyText:not(.secondary) { font-weight: 700; }
+  & .listViewUserDataButtons {
+    border-radius: 1.35rem;
+    background: rgba(11, 8, 20, .35);
+    box-shadow: inset 0 0 0 1px rgba(247, 224, 251, .09);
+  }
+  & .listItemButton:is(:hover, :focus-visible) {
+    background-color: rgba(var(--rose), .14) !important;
+    color: var(--sakura-pale);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover::after { opacity: 1; transform: none; }
+  }
+}
+.layout-mobile #itemDetailPage #childrenContent .listItem[data-type="Episode"] {
+  border-color: rgba(var(--moon-rgb), .18);
+  & .listItemBodyText:not(.secondary) { color: #ffebf4; }
+  & .listItemMediaInfo { color: #d8ccdd; }
+}
+.layout-mobile #itemDetailPage .detailImageContainer .portraitCard .cardScalable {
+  box-shadow: 0 12px 30px rgba(9, 4, 15, .48), 0 0 22px rgba(var(--rose), .13);
+}
+
+/* 首页、媒体库、导航与对话框共用高光和深色底。 */
+body:not(.dashboardDocument) .MuiAppBar-root .MuiTabs-indicator {
+  background: var(--silk-pink);
+  box-shadow: 0 1px 8px rgba(var(--rose), .36);
+}
+body:not(.dashboardDocument) .MuiAppBar-root .MuiButton-root[aria-current="page"] {
+  background: linear-gradient(135deg, rgba(var(--rose), .19), rgba(var(--moon-rgb), .12));
+}
+#indexPage .sectionTitle::before,
+#itemDetailPage .detailPageSecondaryContainer .sectionTitle-cards::before {
+  box-shadow: 0 0 9px rgba(var(--rose), .33);
+}
+html:not(.layout-tv) .card .cardScalable .countIndicator.indicator {
+  color: #ffdfeb !important;
+  background: linear-gradient(120deg, #47273d, #241a37) !important;
+  border: 1px solid rgba(var(--rose), .54);
+  box-shadow: inset 0 1px 0 rgba(255, 235, 245, .11), 0 3px 10px rgba(13, 8, 21, .36);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+html:not(.layout-tv) .card .cardContent {
+  box-shadow: inset 0 0 0 1px rgba(255, 244, 251, .12);
+}
+.card .cardBox-bottompadded .cardText-first, .card .cardBox-bottompadded .cardText-first a {
+  transition: color var(--dur-1) var(--ease);
+}
+.card:is(:hover,:focus-within) .cardBox-bottompadded .cardText-first,
+.card:is(:hover,:focus-within) .cardBox-bottompadded .cardText-first a {
+  color: var(--sakura-pale) !important;
+}
+.dialog .formDialogHeader {
+  background: linear-gradient(105deg, rgba(var(--rose), .115), rgba(var(--moon-rgb), .065), transparent) !important;
+  box-shadow: inset 0 -1px 0 var(--glass-line);
+}
+.dialog .formDialogFooter { box-shadow: inset 0 1px 0 var(--glass-line); }
+.dialog .paper-icon-button-light:is(:hover, :focus-visible),
+.playerStats .playerStats-closeButton:is(:hover, :focus-visible) {
+  color: var(--sakura-pale);
+  background-color: var(--sakura-a);
+}
+
+@keyframes yk-appear {
+  from { opacity: 0; transform: translateY(7px); }
+}
+@keyframes yk-ack {
+  0% { scale: .85; }
+  54% { scale: 1.17; }
+  100% { scale: 1; }
+}
+@media (hover: hover) and (pointer: fine) {
+  #indexPage #homeTab .homeLibraryButton:is(:hover,:focus-visible) .homeLibraryIcon {
+    transform: translateY(-2px) rotate(-5deg);
+  }
+}
+@media all {
+  /* 只给首屏前三行错开入场时间，长列表其余各行不申请动画层。 */
+  .layout-desktop #itemDetailPage #childrenContent .listItem[data-type="Episode"]:nth-child(-n+3) {
+    animation: yk-appear var(--dur-3) var(--ease) backwards;
+    &:nth-child(2) { animation-delay: 45ms; }
+    &:nth-child(3) { animation-delay: 90ms; }
+  }
+  /* 只在交互中的按钮上确认状态，不让已看完的整季图标一起弹出。 */
+  :is(#itemDetailPage .mainDetailButtons .detailButton, #childrenContent .listItemButton, .cardOverlayButton):is(:hover,:focus-visible)
+    :is(.ratingbutton-icon-withrating, .playstatebutton-icon-played) {
+    animation: yk-ack var(--dur-2) var(--ease);
+  }
+}
+/* ---------- 统一微调 ----------
+   这一层只收敛间距、交互颜色和移动端详情页几何，不改变媒体数据或播放行为。 */
+:root {
+  --detail-gutter-mobile: clamp(14px, 4.4vw, 24px);
+  --detail-gap-mobile: clamp(8px, 2.4vw, 14px);
+  --detail-favorite-ink: #ff5d7f;
+  --detail-played-ink: #67d89e;
+  --detail-more-ink: #f7f2f8;
+}
+
+/* 卡片悬停只改变外框阴影，图片层的轻微放大由专门规则负责。
+   文字、进度条和角落按钮不会跟着发生尺寸跳变。 */
+@media (hover: hover) and (pointer: fine) {
+  .card-hoverable > .cardBox-bottompadded > .cardScalable {
+    translate: 0 0;
+  }
+  .card-hoverable:is(:hover, :focus-within) > .cardBox-bottompadded > .cardScalable {
+    box-shadow: 0 14px 30px rgba(5, 2, 12, .34), 0 0 18px rgba(var(--primary-r), var(--primary-g), var(--primary-b), .13) !important;
+  }
+  #itemDetailPage .detailImageContainer .portraitCard .cardScalable { box-shadow: none !important; }
+  #itemDetailPage .detailImageContainer .portraitCard:is(:hover, :focus-within) .cardScalable {
+    z-index: 2 !important;
+    box-shadow: 0 16px 34px rgba(5, 2, 12, .42), 0 0 24px rgba(var(--primary-r), var(--primary-g), var(--primary-b), .16) !important;
+  }
+}
+
+/* 角落按钮按功能保留语义色。悬停时沿用选中状态的颜色，不再全部变成樱粉。 */
+.card .cardOverlayButton-br .cardOverlayButton:has([class*="ratingbutton-icon"], [data-testid="FavoriteIcon"]),
+#itemDetailPage .mainDetailButtons .btnUserRating:has(.ratingbutton-icon-withrating) {
+  color: var(--detail-favorite-ink) !important;
+}
+.card .cardOverlayButton-br .cardOverlayButton:has([class*="playstatebutton-icon"], [data-testid="CheckIcon"]),
+#itemDetailPage .mainDetailButtons .btnPlaystate:has(.playstatebutton-icon-played) {
+  color: var(--detail-played-ink) !important;
+}
+.card .cardOverlayButton-br .cardOverlayButton:has(.material-icons.more_vert, .material-icons.more_horiz),
+#itemDetailPage .mainDetailButtons .btnMoreCommands {
+  color: var(--detail-more-ink) !important;
+}
+.card .cardOverlayButton-br .cardOverlayButton:is(:hover, :focus-visible, :active):has([class*="ratingbutton-icon"], [data-testid="FavoriteIcon"]),
+#itemDetailPage .mainDetailButtons .btnUserRating:is(:hover, :focus-visible, :active) {
+  color: var(--detail-favorite-ink) !important;
+  background-color: rgba(255, 171, 198, .13) !important;
+}
+.card .cardOverlayButton-br .cardOverlayButton:is(:hover, :focus-visible, :active):has([class*="playstatebutton-icon"], [data-testid="CheckIcon"]),
+#itemDetailPage .mainDetailButtons .btnPlaystate:is(:hover, :focus-visible, :active) {
+  color: var(--detail-played-ink) !important;
+  background-color: rgba(185, 198, 255, .13) !important;
+}
+.card .cardOverlayButton-br .cardOverlayButton:is(:hover, :focus-visible, :active):has(.material-icons.more_vert, .material-icons.more_horiz),
+#itemDetailPage .mainDetailButtons .btnMoreCommands:is(:hover, :focus-visible, :active) {
+  color: var(--detail-more-ink) !important;
+  background-color: rgba(221, 197, 255, .13) !important;
+}
+
+/* 预告片按钮在详情页始终收起。歌曲媒体库保留随机播放，其他媒体库隐藏随机播放。 */
+#itemDetailPage .mainDetailButtons :is(.btnTrailer, .btnPlayTrailer) {
+  display: none !important;
+}
+#itemsPage .btnShuffle,
+.libraryPage .btnShuffle,
+#itemsPage button:has(.material-icons.shuffle),
+#itemsPage button:has(.material-icons.shuffle_on),
+.libraryPage button:has(.material-icons.shuffle),
+.libraryPage button:has(.material-icons.shuffle_on) {
+  display: none !important;
+}
+#itemsPage:has(.card[data-type="MusicAlbum"], .card[data-type="MusicArtist"],
+  .listItem[data-type="Audio"], [data-mediatype="Audio"]) .btnShuffle,
+.libraryPage:has(.card[data-type="MusicAlbum"], .card[data-type="MusicArtist"],
+  .listItem[data-type="Audio"], [data-mediatype="Audio"]) .btnShuffle,
+#itemsPage:has(.card[data-type="MusicAlbum"], .card[data-type="MusicArtist"],
+  .listItem[data-type="Audio"], [data-mediatype="Audio"]) button:has(.material-icons.shuffle),
+#itemsPage:has(.card[data-type="MusicAlbum"], .card[data-type="MusicArtist"],
+  .listItem[data-type="Audio"], [data-mediatype="Audio"]) button:has(.material-icons.shuffle_on),
+.libraryPage:has(.card[data-type="MusicAlbum"], .card[data-type="MusicArtist"],
+  .listItem[data-type="Audio"], [data-mediatype="Audio"]) button:has(.material-icons.shuffle),
+.libraryPage:has(.card[data-type="MusicAlbum"], .card[data-type="MusicArtist"],
+  .listItem[data-type="Audio"], [data-mediatype="Audio"]) button:has(.material-icons.shuffle_on) {
+  display: inline-flex !important;
+}
+:is(#musicPage, #musicAlbumsPage, #musicArtistsPage) .btnShuffle,
+:is(#musicPage, #musicAlbumsPage, #musicArtistsPage) button:has(.material-icons.shuffle),
+:is(#musicPage, #musicAlbumsPage, #musicArtistsPage) button:has(.material-icons.shuffle_on) {
+  display: inline-flex !important;
+}
+
+/* 移动端详情页共用一条水平基准线。封面略放大，左边距与内容区一致，
+   标题换行后仍由按钮行底部决定封面底边，不会被额外的行高推偏。 */
+@media (max-width: 45em) {
+  #itemDetailPage {
+    --dt-cover: clamp(8rem, 35vw, 12rem);
+    --dt-mobile-gutter: var(--detail-gutter-mobile);
+    --dt-info-indent: calc(var(--dt-cover) + var(--dt-mobile-gutter) + var(--detail-gap-mobile));
+  }
+  .layout-mobile #itemDetailPage .detailRibbon {
+    row-gap: var(--detail-gap-mobile) !important;
+    padding-inline: 0 !important;
+  }
+  .layout-mobile #itemDetailPage .detailImageContainer .card.portraitCard {
+    left: var(--dt-mobile-gutter) !important;
+    width: var(--dt-cover) !important;
+    max-width: var(--dt-cover) !important;
+    margin: 0 !important;
+  }
+  .layout-mobile #itemDetailPage .detailImageContainer .portraitCard > .cardBox {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-inline: 0 !important;
+  }
+  .layout-mobile #itemDetailPage .infoWrapper {
+    padding-inline-start: var(--dt-info-indent) !important;
+    padding-inline-end: var(--detail-gutter-mobile) !important;
+  }
+  .layout-mobile #itemDetailPage .nameContainer {
+    margin: 0 !important;
+  }
+  .layout-mobile #itemDetailPage .nameContainer h1:is(.parentName, .itemName) {
+    margin-block: 0 !important;
+    text-wrap: pretty !important;
+  }
+  .layout-mobile #itemDetailPage .mainDetailButtons {
+    justify-content: flex-start !important;
+    gap: var(--detail-gap-mobile) !important;
+    margin: var(--detail-gap-mobile) 0 0 var(--dt-info-indent) !important;
+  }
+  .layout-mobile #itemDetailPage .mainDetailButtons .detailButton {
+    flex: 0 0 var(--dt-control);
+  }
+  .layout-mobile #itemDetailPage .detailSectionContent {
+    padding-inline: var(--detail-gutter-mobile) !important;
+  }
+  .layout-mobile #itemDetailPage .detailSectionContent > .overview:not(.hide) {
+    margin-block: .75rem !important;
+  }
+  .layout-mobile #itemDetailPage .detailSectionContent > .overview-controls {
+    margin-block: -.25rem .65rem !important;
+  }
+  .layout-mobile #itemDetailPage .detailPageSecondaryContainer {
+    padding-inline: var(--detail-gutter-mobile) !important;
+  }
+}
+
+/* 桌面详情简介也使用对称的上下节奏，避免首段和后续分段看起来不在同一基线。 */
+#itemDetailPage .detailSectionContent > .overview:not(.hide) {
+  margin-block: .7rem !important;
+}
+#itemDetailPage .detailSectionContent > .overview-controls {
+  margin-block: .25rem .65rem !important;
+}
+
+/* ---------- 移动详情页精修 ----------
+   保留 Jellyfin 移动布局原有的封面底边对齐，只收敛尺寸、基线、间距和交互色。 */
+@media (max-width: 45em) {
+  html.layout-mobile #itemDetailPage {
+    --detail-gutter-mobile: clamp(16px, 4.4vw, 20px);
+    --detail-gap-mobile: clamp(8px, 2.4vw, 12px);
+    /* 33vw 只够把海报压在标题列边缘，略放大后仍给长标题保留原来的列宽。 */
+    --dt-cover: clamp(9rem, 35vw, 11rem);
+    --dt-info-indent: calc(var(--dt-cover) + clamp(12px, 3vw, 16px));
+  }
+  html.layout-mobile #itemDetailPage .detailRibbon {
+    padding-inline: var(--detail-gutter-mobile) !important;
+  }
+  html.layout-mobile #itemDetailPage.itemDetailPage .detailImageContainer .card.portraitCard {
+    left: var(--detail-gutter-mobile) !important;
+    width: var(--dt-cover) !important;
+    max-width: var(--dt-cover) !important;
+  }
+  html.layout-mobile [dir] #itemDetailPage .infoWrapper {
+    padding-left: var(--dt-info-indent) !important;
+    padding-right: 0 !important;
+  }
+  html.layout-mobile #itemDetailPage .nameContainer :is(.parentName, .itemName) {
+    overflow-wrap: anywhere !important;
+    text-wrap: pretty !important;
+  }
+  html.layout-mobile #itemDetailPage .nameContainer h1:is(.parentName, .itemName) {
+    line-height: 1.3 !important;
+  }
+  html.layout-mobile #itemDetailPage .detailPagePrimaryContent {
+    padding-inline: var(--detail-gutter-mobile) !important;
+  }
+  html.layout-mobile #itemDetailPage .detailPagePrimaryContent > .detailSection {
+    margin-inline: 0 !important;
+  }
+  html.layout-mobile #itemDetailPage .detailSectionContent {
+    padding-inline: 0 !important;
+  }
+  html.layout-mobile #itemDetailPage .detailSectionContent > .overview:not(.hide) {
+    margin-block: .7rem !important;
+  }
+  html.layout-mobile #itemDetailPage .detailSectionContent > .overview-controls {
+    margin-block: .25rem .65rem !important;
+  }
+  /* 非音乐条目隐藏随机播放，音乐条目仍保留。 */
+  html.layout-mobile #itemDetailPage:not(:has(.btnPlaystate[data-type="Audio"], .btnPlaystate[data-type="MusicAlbum"], .btnPlaystate[data-type="MusicArtist"], [data-mediatype="Audio"])) .btnShuffle {
+    display: none !important;
+  }
+  html.layout-mobile #itemDetailPage:has(.btnPlaystate[data-type="Audio"], .btnPlaystate[data-type="MusicAlbum"], .btnPlaystate[data-type="MusicArtist"], [data-mediatype="Audio"]) .btnShuffle {
+    display: inline-flex !important;
+  }
+}
+
+/* 交互色跟随按钮语义，默认状态保持克制，选中/按下才显示强调色。 */
+#itemDetailPage .mainDetailButtons :is(.btnUserRating, .btnPlaystate) {
+  color: var(--ui-text-dim) !important;
+}
+#itemDetailPage .mainDetailButtons :is(.btnUserRating, .btnPlaystate) .detailButton-icon {
+  color: currentColor !important;
+}
+.card .cardOverlayButton:is([is="emby-ratingbutton"], [is="emby-playstatebutton"]) .cardOverlayButtonIcon {
+  color: var(--ui-text-dim) !important;
+}
+#itemDetailPage .mainDetailButtons :is(.btnUserRating, .btnPlaystate) .detailButton-icon {
+  color: currentColor !important;
+}
+#itemDetailPage .mainDetailButtons .btnUserRating:is([data-isfavorite="true"], :has(.ratingbutton-icon-withrating)),
+.card .cardOverlayButton[data-isfavorite="true"] .cardOverlayButtonIcon,
+.card .cardOverlayButton[is="emby-ratingbutton"][data-isfavorite="true"] .cardOverlayButtonIcon,
+.card .cardOverlayButton:has(.ratingbutton-icon-withrating) .cardOverlayButtonIcon {
+  color: var(--detail-favorite-ink) !important;
+}
+#itemDetailPage .mainDetailButtons .btnPlaystate:is([data-played="true"], :has(.playstatebutton-icon-played)),
+.card .cardOverlayButton[data-played="true"] .cardOverlayButtonIcon,
+.card .cardOverlayButton[is="emby-playstatebutton"][data-played="true"] .cardOverlayButtonIcon,
+.card .cardOverlayButton:has(.playstatebutton-icon-played) .cardOverlayButtonIcon {
+  color: var(--detail-played-ink) !important;
+}
+#itemDetailPage .mainDetailButtons .btnMoreCommands,
+.card .cardOverlayButton:has(.material-icons.more_vert, .material-icons.more_horiz) .cardOverlayButtonIcon {
+  color: var(--detail-more-ink) !important;
+}
+#itemDetailPage .mainDetailButtons .btnUserRating:is(:hover, :focus-visible, :active),
+.card .cardOverlayButton:is(:hover, :focus-visible, :active):is([is="emby-ratingbutton"], :has(.ratingbutton-icon), :has([data-testid="FavoriteIcon"])) {
+  color: var(--detail-favorite-ink) !important;
+  background-color: rgba(255, 171, 198, .13) !important;
+}
+#itemDetailPage .mainDetailButtons .btnPlaystate:is(:hover, :focus-visible, :active),
+.card .cardOverlayButton:is(:hover, :focus-visible, :active):is([is="emby-playstatebutton"], :has(.playstatebutton-icon), :has([data-testid="CheckIcon"])) {
+  color: var(--detail-played-ink) !important;
+  background-color: rgba(185, 198, 255, .13) !important;
+}
+#itemDetailPage .mainDetailButtons .btnMoreCommands:is(:hover, :focus-visible, :active),
+.card .cardOverlayButton:is(:hover, :focus-visible, :active):has(.material-icons.more_vert, .material-icons.more_horiz) {
+  color: var(--detail-more-ink) !important;
+  background-color: rgba(221, 197, 255, .13) !important;
+}
+
+/* ---------- 桌面交互色与按钮状态 ----------
+   操作按钮不再共享一套粉色背景，状态由已看、收藏和更多各自表达。 */
+/* 非播放按钮保持透明，播放键继续保留主题强调色。 */
+#itemDetailPage .mainDetailButtons :is(.btnPlaystate, .btnUserRating, .btnMoreCommands) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#itemDetailPage .mainDetailButtons .btnPlaystate:not(:has(.playstatebutton-icon-played)) .detailButton-icon {
+  color: var(--ui-text-dim) !important;
+}
+#itemDetailPage .mainDetailButtons .btnPlaystate:is([data-played="true"], :has(.playstatebutton-icon-played)) .detailButton-icon {
+  color: var(--detail-played-ink) !important;
+}
+#itemDetailPage .mainDetailButtons .btnUserRating .detailButton-icon {
+  color: var(--detail-favorite-ink) !important;
+}
+#itemDetailPage .mainDetailButtons .btnUserRating:is([data-isfavorite="true"], :has(.ratingbutton-icon-withrating)) .detailButton-icon {
+  color: var(--detail-favorite-ink) !important;
+}
+#itemDetailPage .mainDetailButtons .btnMoreCommands .detailButton-icon {
+  color: var(--ui-text-dim) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #itemDetailPage .mainDetailButtons .btnPlaystate:is(:hover, :focus-visible, :active) {
+    color: var(--detail-played-ink) !important;
+    background: transparent !important;
+  }
+  #itemDetailPage .mainDetailButtons .btnPlaystate:is(:hover, :focus-visible, :active) .detailButton-icon {
+    color: var(--detail-played-ink) !important;
+  }
+  #itemDetailPage .mainDetailButtons .btnUserRating:is(:hover, :focus-visible, :active) {
+    color: var(--detail-favorite-ink) !important;
+    background: transparent !important;
+  }
+  #itemDetailPage .mainDetailButtons .btnUserRating:is(:hover, :focus-visible, :active) .detailButton-icon {
+    color: var(--detail-favorite-ink) !important;
+  }
+  #itemDetailPage .mainDetailButtons .btnMoreCommands:is(:hover, :focus-visible, :active) {
+    color: #fff !important;
+    background: rgba(0, 0, 0, .48) !important;
+    box-shadow: none !important;
+  }
+  #itemDetailPage .mainDetailButtons .btnMoreCommands:is(:hover, :focus-visible, :active) .detailButton-icon {
+    color: #fff !important;
+  }
+}
+
+/* 卡片角落按钮沿用同样的语义色，默认保持透明。 */
+.card .cardOverlayButton:is([is="emby-ratingbutton"], [is="emby-playstatebutton"], :has(.material-icons.more_vert), :has(.material-icons.more_horiz)) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.card .cardOverlayButton[is="emby-ratingbutton"] .cardOverlayButtonIcon {
+  color: var(--detail-favorite-ink) !important;
+}
+.card .cardOverlayButton[is="emby-playstatebutton"][data-played="false"] .cardOverlayButtonIcon {
+  color: var(--ui-text-dim) !important;
+}
+.card .cardOverlayButton[is="emby-playstatebutton"][data-played="true"] .cardOverlayButtonIcon {
+  color: var(--detail-played-ink) !important;
+}
+.card .cardOverlayButton:has(.material-icons.more_vert, .material-icons.more_horiz) .cardOverlayButtonIcon {
+  color: var(--ui-text-dim) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card .cardOverlayButton[is="emby-playstatebutton"]:is(:hover, :focus-visible, :active) .cardOverlayButtonIcon {
+    color: var(--detail-played-ink) !important;
+  }
+  .card .cardOverlayButton[is="emby-ratingbutton"]:is(:hover, :focus-visible, :active) .cardOverlayButtonIcon {
+    color: var(--detail-favorite-ink) !important;
+  }
+  .card .cardOverlayButton:has(.material-icons.more_vert, .material-icons.more_horiz):is(:hover, :focus-visible, :active) {
+    background: rgba(0, 0, 0, .48) !important;
+  }
+}
+/* ---------- 自动布局窄屏详情 ----------
+   自动模式在窄视口仍使用 layout-desktop 类，这里只重排详情页，不影响宽屏桌面。 */
+@media (max-width: 45em) {
+  html.layout-desktop #itemDetailPage {
+    --detail-gutter-mobile: clamp(16px, 4.4vw, 20px);
+    --detail-gap-mobile: clamp(10px, 3vw, 16px);
+    --dt-cover: clamp(8.5rem, 35vw, 10rem);
+    --dt-info-indent: calc(var(--dt-cover) + var(--detail-gap-mobile));
+  }
+  html.layout-desktop #itemDetailPage .detailPagePrimaryContainer {
+    padding-inline: var(--detail-gutter-mobile) !important;
+  }
+  html.layout-desktop #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer.hide-mobile {
+    display: none !important;
+  }
+  html.layout-desktop #itemDetailPage .detailRibbon {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: .5rem !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html.layout-desktop #itemDetailPage .detailRibbon .infoWrapper {
+    display: contents !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html.layout-desktop #itemDetailPage .detailRibbon .infoWrapper > .detailImageContainer {
+    position: absolute !important;
+    inset: auto auto 0 0 !important;
+    display: block !important;
+    width: var(--dt-cover) !important;
+    max-width: var(--dt-cover) !important;
+    height: auto !important;
+    margin: 0 !important;
+    z-index: 1 !important;
+  }
+  html.layout-desktop #itemDetailPage .detailRibbon .portraitCard {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+  }
+  html.layout-desktop #itemDetailPage .detailRibbon .portraitCard > .cardBox {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 2 / 3 !important;
+    margin: 0 !important;
+  }
+  html.layout-desktop #itemDetailPage .detailRibbon .portraitCard .cardScalable,
+  html.layout-desktop #itemDetailPage .detailRibbon .portraitCard .cardImageContainer {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  html.layout-desktop #itemDetailPage .nameContainer {
+    position: relative !important;
+    inset: auto !important;
+    width: calc(100% - var(--dt-info-indent)) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 0 0 var(--dt-info-indent) !important;
+    z-index: 2 !important;
+  }
+  html.layout-desktop #itemDetailPage .nameContainer :is(h1, h3, h4, .parentName, .itemName) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+    text-wrap: pretty !important;
+  }
+  html.layout-desktop #itemDetailPage .nameContainer :is(.parentName, .itemName) a {
+    display: inline !important;
+    max-width: none !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+  }
+  html.layout-desktop #itemDetailPage .itemMiscInfo-primary {
+    position: relative !important;
+    inset: auto !important;
+    width: calc(100% - var(--dt-info-indent)) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 0 0 var(--dt-info-indent) !important;
+    flex-wrap: wrap !important;
+    z-index: 2 !important;
+  }
+  html.layout-desktop #itemDetailPage .mainDetailButtons {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: var(--detail-gap-mobile) !important;
+    width: calc(100% - var(--dt-info-indent)) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: .15rem 0 0 var(--dt-info-indent) !important;
+    padding: 0 !important;
+    z-index: 3 !important;
+  }
+  html.layout-desktop #itemDetailPage .detailPagePrimaryContent {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html.layout-desktop #itemDetailPage .detailPagePrimaryContent > .detailSection {
+    width: auto !important;
+    margin: .8rem 0 0 !important;
+    padding: 0 !important;
+  }
+  html.layout-desktop #itemDetailPage .detailSectionContent {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html.layout-desktop #itemDetailPage .detailSectionContent > .overview:not(.hide) {
+    margin-block: .7rem !important;
+  }
+
+  html.layout-desktop #itemDetailPage:has(.mainDetailButtons .btnPlaystate:is([data-type="Series"], [data-type="Season"], [data-type="Movie"], [data-type="Episode"])) {
+    --dt-top-gap: clamp(1.4rem, 3.5vh, 2rem);
+    --dt-logo: clamp(54px, 15vw, 84px);
+    /* Logo 位于标题容器外。只在它可见时留出高度，无图时让正文自动补位。 */
+    --dt-title-offset: 0px;
+    &:has(> .detailLogo:not(.hide, [hidden])) { --dt-title-offset: calc(var(--dt-logo) + var(--dt-gap)); }
+    & .detailPageWrapperContainer { padding-top: var(--dt-top-gap) !important; }
+    & .detailLogo {
+      left: calc(var(--detail-gutter-mobile) + var(--dt-info-indent)) !important;
+      right: var(--detail-gutter-mobile) !important;
+      width: auto !important;
+      max-width: none !important;
+      background-position: left center !important;
+    }
+    /* 留白只加在整列上，避免标题二次缩进和按钮回到海报上。 */
+    &:not(:has(.detailRibbon .detailImageContainer .card:not(.hide, [hidden]))) {
+      --dt-cover: 0px;
+      --dt-info-indent: 0px;
+    }
+    & .detailRibbon {
+      padding: var(--dt-title-offset) 0 0 var(--dt-info-indent) !important;
+      justify-content: center;
+      min-height: calc(var(--dt-cover) * 1.5);
+    }
+    & .detailRibbon:has(.backdropCard) {
+      min-height: calc(var(--dt-title-offset) + var(--dt-cover) * .5625);
+    }
+    & .detailRibbon :is(.nameContainer, .itemMiscInfo-primary, .mainDetailButtons) {
+      width: 100% !important;
+      margin: 0 !important;
+    }
+    & .itemMiscInfo-primary {
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    & .itemMiscInfo-primary .mediaInfoItem { margin-inline: 0 !important; }
+    & .nameContainer h1:is(.parentName, .itemName) {
+      font-size: clamp(1.44rem, 4.2vw, 2rem) !important;
+      line-height: 1.3 !important;
+    }
+    & .mainDetailButtons {
+      gap: var(--dt-control-gap) !important;
+      justify-content: center !important;
+    }
+    & .detailRibbon .infoWrapper > .detailImageContainer:has(.backdropCard) {
+      top: var(--dt-title-offset) !important;
+      display: flex !important;
+      align-items: center;
+    }
+    /* 避开上游横版卡片的绝对偏移，让 16:9 剧照留在左列。 */
+    & .detailRibbon .detailImageContainer .backdropCard {
+      position: relative !important;
+      inset: auto !important;
+      width: 100% !important;
+      max-width: none !important;
+      height: auto !important;
+      margin: 0 !important;
+    }
+    & .detailRibbon .backdropCard > .cardBox {
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 16 / 9;
+      margin: 0 !important;
+    }
+    & .detailRibbon .detailImageContainer .cardScalable { box-sizing: border-box; }
+    & .detailPagePrimaryContent > .detailSection {
+      margin-top: .35rem !important;
+    }
+    & .detailPagePrimaryContent > .detailSection > .detailSectionContent {
+      margin-top: 0 !important;
+      padding: 0 !important;
+    }
+  }
+}
+/* ---------- 悬停状态校正 ----------
+   收藏悬停用红色，普通操作不再出现半透明白底，播放键恢复原主题圆形样式。 */
+#itemDetailPage .mainDetailButtons .btnPlay {
+  background: var(--silk-pink) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 5px 20px rgba(var(--primary-r), var(--primary-g), var(--primary-b), .26) !important;
+}
+#itemDetailPage .mainDetailButtons .btnPlay .detailButton-icon {
+  color: #1a1020 !important;
+}
+#itemDetailPage .mainDetailButtons :is(.btnPlaystate, .btnUserRating, .btnMoreCommands):is(:hover, :focus-visible, :active) {
+  box-shadow: none !important;
+}
+#itemDetailPage .mainDetailButtons .btnPlaystate:is(:hover, :focus-visible, :active) {
+  color: var(--detail-played-ink) !important;
+  background: transparent !important;
+}
+#itemDetailPage .mainDetailButtons .btnUserRating:is(:hover, :focus-visible, :active) {
+  color: var(--detail-favorite-ink) !important;
+  background: transparent !important;
+}
+#itemDetailPage .mainDetailButtons .btnUserRating:is(:hover, :focus-visible, :active) .detailButton-icon {
+  color: var(--detail-favorite-ink) !important;
+}
+#itemDetailPage .mainDetailButtons .btnMoreCommands:is(:hover, :focus-visible, :active) {
+  color: #fff !important;
+  background: rgba(0, 0, 0, .48) !important;
+}
+.card .cardOverlayButton:is(:hover, :focus-visible, :active):not(:has(.material-icons.more_vert, .material-icons.more_horiz)) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.card .cardOverlayButton[is="emby-ratingbutton"]:is(:hover, :focus-visible, :active) .cardOverlayButtonIcon {
+  color: var(--detail-favorite-ink) !important;
+}
+.card .cardOverlayButton[is="emby-playstatebutton"]:is(:hover, :focus-visible, :active) .cardOverlayButtonIcon {
+  color: var(--detail-played-ink) !important;
+}
+/* ---------- 交互状态与窄屏边界修正 ----------
+   收藏默认收敛为中性灰，悬停和已收藏才显示红色。点击按钮不保留鼠标焦点外框，窄屏文字列保持可收缩。 */
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons .btnUserRating,
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons .btnPlaystate {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons .btnUserRating .detailButton-icon {
+  color: var(--ui-text-dim) !important;
+}
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons .btnUserRating:is([data-isfavorite="true"], :has(.ratingbutton-icon-withrating)) .detailButton-icon {
+  color: var(--detail-favorite-ink) !important;
+}
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons .btnUserRating:is(:hover, :focus-visible, :active) {
+  color: var(--detail-favorite-ink) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons .btnUserRating:is(:hover, :focus-visible, :active) .detailButton-icon {
+  color: var(--detail-favorite-ink) !important;
+}
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons .btnPlaystate:is(:hover, :focus-visible, :active) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons .detailButton:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons :is(.btnPlaystate, .btnUserRating, .btnMoreCommands):focus:not(:focus-visible) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html:not(.layout-tv) .card .cardOverlayButton[is="emby-ratingbutton"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html:not(.layout-tv) .card .cardOverlayButton[is="emby-ratingbutton"] .cardOverlayButtonIcon {
+  color: var(--ui-text-dim) !important;
+}
+html:not(.layout-tv) .card .cardOverlayButton[is="emby-ratingbutton"]:is([data-isfavorite="true"], :has(.ratingbutton-icon-withrating)) .cardOverlayButtonIcon {
+  color: var(--detail-favorite-ink) !important;
+}
+html:not(.layout-tv) .card .cardOverlayButton[is="emby-ratingbutton"]:is(:hover, :focus-visible, :active) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html:not(.layout-tv) .card .cardOverlayButton[is="emby-ratingbutton"]:is(:hover, :focus-visible, :active) .cardOverlayButtonIcon {
+  color: var(--detail-favorite-ink) !important;
+}
+html:not(.layout-tv) .card .cardOverlayButton:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+@media (max-width: 45em) {
+  html:is(.layout-desktop, .layout-mobile) #itemDetailPage .detailRibbon,
+  html:is(.layout-desktop, .layout-mobile) #itemDetailPage .detailRibbon :is(.nameContainer, .itemMiscInfo-primary, .mainDetailButtons) {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html:is(.layout-desktop, .layout-mobile) #itemDetailPage .detailRibbon :is(.nameContainer, .itemMiscInfo-primary, .mainDetailButtons) {
+    max-width: 100% !important;
+  }
+  html:is(.layout-desktop, .layout-mobile) #itemDetailPage .nameContainer :is(h1, h3, h4, .parentName, .itemName, a) {
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+  }
+}
+/* ---------- 详情按钮悬停底色终止 ----------
+   上游窄屏规则带有更高优先级的 background-color。这里为已看和收藏补足选择器权重，确保悬停保持透明。 */
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):is(.btnPlaystate, .btnUserRating):is(:hover, :focus-visible, :active) {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons .btnUserRating:not(.btnPlay):is(:hover, :focus-visible, :active) {
+  color: var(--detail-favorite-ink) !important;
+}
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons .btnPlaystate:not(.btnPlay):is(:hover, :focus-visible, :active) {
+  color: var(--detail-played-ink) !important;
+}
+html:not(.layout-tv) .card .cardOverlayButton:not(:has(.material-icons.more_vert, .material-icons.more_horiz)):is(:hover, :focus-visible, :active) {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+/* ---------- 播放键与更多按钮还原 ----------
+   播放键回到主题圆角，更多和状态按钮保持无底色。清理按钮伪元素，避免旧悬停层重新出现。 */
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons .btnPlay {
+  border-radius: var(--rounded-cards) !important;
+}
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons :is(.btnPlaystate, .btnUserRating, .btnMoreCommands):is(:hover, :focus-visible, :active)::before,
+html:is(.layout-desktop, .layout-mobile) #itemDetailPage .mainDetailButtons :is(.btnPlaystate, .btnUserRating, .btnMoreCommands):is(:hover, :focus-visible, :active)::after {
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+/* ---------- 歌曲详情按钮统一状态 ----------
+   详情页所有非播放操作保持透明、不位移。颜色使用实色变量，避免渐变值被 color 属性忽略。 */
+html.layout-desktop body #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active),
+html.layout-mobile body #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--sakura) !important;
+  transform: none !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active) .detailButton-content,
+html.layout-mobile body #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active) .detailButton-content {
+  background: transparent !important;
+  transform: none !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active) .detailButton-icon,
+html.layout-mobile body #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active) .detailButton-icon {
+  color: var(--sakura) !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons .btnUserRating:not(.btnPlay):is(:hover, :focus-visible, :active),
+html.layout-mobile body #itemDetailPage .mainDetailButtons .btnUserRating:not(.btnPlay):is(:hover, :focus-visible, :active) {
+  color: var(--detail-favorite-ink) !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons .btnUserRating:not(.btnPlay):is(:hover, :focus-visible, :active) .detailButton-icon,
+html.layout-mobile body #itemDetailPage .mainDetailButtons .btnUserRating:not(.btnPlay):is(:hover, :focus-visible, :active) .detailButton-icon {
+  color: var(--detail-favorite-ink) !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons .btnPlaystate:not(.btnPlay):is(:hover, :focus-visible, :active),
+html.layout-mobile body #itemDetailPage .mainDetailButtons .btnPlaystate:not(.btnPlay):is(:hover, :focus-visible, :active) {
+  color: var(--detail-played-ink) !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons .btnPlaystate:not(.btnPlay):is(:hover, :focus-visible, :active) .detailButton-icon,
+html.layout-mobile body #itemDetailPage .mainDetailButtons .btnPlaystate:not(.btnPlay):is(:hover, :focus-visible, :active) .detailButton-icon {
+  color: var(--detail-played-ink) !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons .btnMoreCommands:not(.btnPlay):is(:hover, :focus-visible, :active),
+html.layout-mobile body #itemDetailPage .mainDetailButtons .btnMoreCommands:not(.btnPlay):is(:hover, :focus-visible, :active) {
+  color: var(--sakura) !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons .btnMoreCommands:not(.btnPlay):is(:hover, :focus-visible, :active) .detailButton-icon,
+html.layout-mobile body #itemDetailPage .mainDetailButtons .btnMoreCommands:not(.btnPlay):is(:hover, :focus-visible, :active) .detailButton-icon {
+  color: var(--sakura) !important;
+}
+/* 歌曲行右侧按钮沿用同一套透明悬停状态。 */
+html.layout-desktop body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active),
+html.layout-mobile body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html.layout-desktop body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active)[is="emby-ratingbutton"],
+html.layout-mobile body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active)[is="emby-ratingbutton"] {
+  color: var(--detail-favorite-ink) !important;
+}
+html.layout-desktop body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active)[is="emby-ratingbutton"] :is(.material-icons, .cardOverlayButtonIcon),
+html.layout-mobile body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active)[is="emby-ratingbutton"] :is(.material-icons, .cardOverlayButtonIcon) {
+  color: var(--detail-favorite-ink) !important;
+}
+html.layout-desktop body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active)[data-action="menu"],
+html.layout-mobile body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active)[data-action="menu"] {
+  color: var(--sakura) !important;
+}
+html.layout-desktop body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):focus:not(:focus-visible),
+html.layout-mobile body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+/* ---------- 详情页按钮最终收口 ----------
+   统一清除按钮本体、内容层和伪元素的悬停底色与位移，避免通用皮肤规则重新覆盖歌曲详情页。 */
+html.layout-desktop body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay),
+html.layout-mobile body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay),
+html.layout-desktop body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton),
+html.layout-mobile body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  translate: none !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active),
+html.layout-mobile body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active),
+html.layout-desktop body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  translate: none !important;
+}
+html.layout-mobile body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  translate: none !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active)::before,
+html.layout-desktop body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active)::after,
+html.layout-mobile body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active)::before,
+html.layout-mobile body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active)::after,
+html.layout-desktop body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active)::before,
+html.layout-desktop body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active)::after,
+html.layout-mobile body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active)::before,
+html.layout-mobile body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):is(:hover, :focus-visible, :active)::after {
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active) > .detailButton-content,
+html.layout-mobile body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active) > .detailButton-content {
+  background: transparent !important;
+  transform: none !important;
+  translate: none !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active) > .detailButton-content::before,
+html.layout-desktop body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active) > .detailButton-content::after,
+html.layout-mobile body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active) > .detailButton-content::before,
+html.layout-mobile body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active) > .detailButton-content::after {
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active) > .detailButton-content > .detailButton-icon,
+html.layout-mobile body #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay):is(:hover, :focus-visible, :active) > .detailButton-content > .detailButton-icon {
+  color: var(--sakura) !important;
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons > .btnUserRating:not(.btnPlay):is(:hover, :focus-visible, :active) > .detailButton-content > .detailButton-icon,
+html.layout-mobile body #itemDetailPage .mainDetailButtons > .btnUserRating:not(.btnPlay):is(:hover, :focus-visible, :active) > .detailButton-content > .detailButton-icon {
+  color: var(--detail-favorite-ink) !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons > .btnPlaystate:not(.btnPlay):is(:hover, :focus-visible, :active) > .detailButton-content > .detailButton-icon,
+html.layout-mobile body #itemDetailPage .mainDetailButtons > .btnPlaystate:not(.btnPlay):is(:hover, :focus-visible, :active) > .detailButton-content > .detailButton-icon {
+  color: var(--detail-played-ink) !important;
+}
+html.layout-desktop body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton)[is="emby-ratingbutton"]:is(:hover, :focus-visible, :active) > .material-icons,
+html.layout-mobile body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton)[is="emby-ratingbutton"]:is(:hover, :focus-visible, :active) > .material-icons {
+  color: var(--detail-favorite-ink) !important;
+  opacity: 1 !important;
+}
+html.layout-desktop body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton)[data-action="menu"]:is(:hover, :focus-visible, :active) > .material-icons,
+html.layout-mobile body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton)[data-action="menu"]:is(:hover, :focus-visible, :active) > .material-icons {
+  color: var(--sakura) !important;
+  opacity: 1 !important;
+}
+html.layout-desktop body #itemDetailPage .mainDetailButtons .detailButton:focus:not(:focus-visible),
+html.layout-mobile body #itemDetailPage .mainDetailButtons .detailButton:focus:not(:focus-visible),
+html.layout-desktop body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):focus:not(:focus-visible),
+html.layout-mobile body #itemDetailPage #childrenContent :is(.listItemButton, .listItemImageButton):focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 裁剪框内的封面缩放 ----------
+   详情页共用一套规则。封面外框、进度条和操作按钮固定，缩放仅作用于图片层。 */
+html:not(.layout-tv) .card-hoverable > .cardBox-bottompadded > .cardScalable,
+html:is(.layout-desktop, .layout-mobile) body #itemDetailPage .detailImageContainer :is(.card.squareCard, .portraitCard, .backdropCard) .cardScalable {
+  transform: none !important;
+  translate: none !important;
+  transition: box-shadow var(--dur-2) var(--ease), outline-color var(--dur-1) var(--ease) !important;
+  will-change: auto !important;
+}
+html:not(.layout-tv) .card-hoverable:is(:hover, :focus-within, :active) > .cardBox-bottompadded > .cardScalable {
+  transform: none !important;
+  translate: none !important;
+}
+html:is(.layout-desktop, .layout-mobile) body #itemDetailPage .detailImageContainer :is(.card.squareCard, .portraitCard, .backdropCard) .cardImageContainer {
+  position: absolute !important;
+  inset: 0 !important;
+  transform: none !important;
+  background-size: cover !important;
+  background-position: center !important;
+  overflow: hidden !important;
+  will-change: auto;
+}
+html:is(.layout-desktop, .layout-mobile) body #itemDetailPage .detailImageContainer .backdropCard:is(:hover, :focus-within) .cardScalable {
+  box-shadow: 0 16px 34px rgba(5, 2, 12, .42), 0 0 24px rgba(var(--rose), .16) !important;
+}
+html:not(.layout-tv) .card-hoverable .cardImageContainer {
+  overflow: hidden !important;
+}
+
+/* 旧版把封面放在背景里。Modern 的 img 已有独立动效，无需叠第二张图。 */
+html:not(.layout-tv) .card-hoverable .cardImageContainer:not(:has(> div > img))::before,
+html:is(.layout-desktop, .layout-mobile) body #itemDetailPage .detailImageContainer :is(.card.squareCard, .portraitCard, .backdropCard) .cardImageContainer:not(:has(> div > img))::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background-image: inherit !important;
+  background-size: inherit !important;
+  background-position: inherit !important;
+  background-repeat: inherit !important;
+  background-color: inherit !important;
+  transform: none !important;
+  transform-origin: center !important;
+  transition: transform var(--dur-3) var(--ease) !important;
+}
+html:is(.layout-desktop, .layout-mobile) body #itemDetailPage .detailImageContainer :is(.card.squareCard, .portraitCard, .backdropCard) .cardImageContainer > div > img {
+  transform: none !important;
+  transform-origin: center !important;
+  transition: transform var(--dur-3) var(--ease), opacity var(--dur-2) var(--ease) !important;
+}
+html:not(.layout-tv) .card-hoverable:is(:hover, :focus-within) .cardImageContainer:not(:has(> div > img))::before,
+html:is(.layout-desktop, .layout-mobile) body #itemDetailPage .detailImageContainer :is(.card.squareCard, .portraitCard, .backdropCard):is(:hover, :focus-within) .cardImageContainer:not(:has(> div > img))::before,
+html:is(.layout-desktop, .layout-mobile) body #itemDetailPage .detailImageContainer :is(.card.squareCard, .portraitCard, .backdropCard):is(:hover, :focus-within) .cardImageContainer > div > img {
+  transform: scale(1.055) !important;
+}
+
+/* 更多按钮只变成主题粉色，悬停时保持透明底色。 */
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons .btnMoreCommands:is(:hover, :focus-visible, :active),
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons .btnMoreCommands:is(:hover, :focus-visible, :active) .detailButton-content,
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons .btnMoreCommands:is(:hover, :focus-visible, :active) .detailButton-icon,
+html:not(.layout-tv) .card .cardOverlayButton:has(.material-icons.more_vert, .material-icons.more_horiz):is(:hover, :focus-visible, :active),
+html:not(.layout-tv) .card .cardOverlayButton:has(.material-icons.more_vert, .material-icons.more_horiz):is(:hover, :focus-visible, :active) .cardOverlayButtonIcon {
+  color: var(--sakura) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons .btnMoreCommands:is(:hover, :focus-visible, :active)::before,
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons .btnMoreCommands:is(:hover, :focus-visible, :active)::after,
+html:not(.layout-tv) .card .cardOverlayButton:has(.material-icons.more_vert, .material-icons.more_horiz):is(:hover, :focus-visible, :active)::before,
+html:not(.layout-tv) .card .cardOverlayButton:has(.material-icons.more_vert, .material-icons.more_horiz):is(:hover, :focus-visible, :active)::after {
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 清除详情操作胶囊底 ----------
+   按钮组、内容层和状态伪元素都保持透明，避免上游的玻璃胶囊在窄屏详情页重新出现。
+   播放键单独保留主题底色，其他按钮只显示图标和语义色。 */
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons,
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons::before,
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons::after,
+html:not(.layout-tv) .card .cardOverlayButton-br,
+html:not(.layout-tv) .card .cardOverlayButton-br::before,
+html:not(.layout-tv) .card .cardOverlayButton-br::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay),
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay)::before,
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay)::after,
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay) > .detailButton-content,
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay) > .detailButton-content::before,
+html:not(.layout-tv) #itemDetailPage .mainDetailButtons > .detailButton:not(.btnPlay) > .detailButton-content::after,
+html:not(.layout-tv) .card .cardOverlayButton-br .cardOverlayButton,
+html:not(.layout-tv) .card .cardOverlayButton-br .cardOverlayButton::before,
+html:not(.layout-tv) .card .cardOverlayButton-br .cardOverlayButton::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 移动详情封面底边对齐 ----------
+   长标题会把详情 ribbon 拉高。海报保持 2:3 比例并贴在外层底边，避免内部图片停在顶部后留下空白或被拉伸。 */
+@media (max-width: 45em) {
+  html.layout-mobile #itemDetailPage .detailImageContainer .portraitCard > .cardBox {
+    position: absolute !important;
+    inset: auto 0 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 2 / 3 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html.layout-mobile #itemDetailPage .detailImageContainer .portraitCard > .cardBox > .cardScalable,
+  html.layout-mobile #itemDetailPage .detailImageContainer .portraitCard > .cardBox > .cardScalable > .cardPadder,
+  html.layout-mobile #itemDetailPage .detailImageContainer .portraitCard > .cardBox > .cardScalable > .cardPadder > .cardImageContainer {
+    width: 100% !important;
+  }
+}
+
+/* ---------- 移动播放键圆角收敛 ----------
+   手机播放键尺寸较小，沿用封面的大圆角会接近圆形。改用小圆角保持按钮轮廓清晰。 */
+@media (max-width: 45em) {
+  html.layout-mobile #itemDetailPage .mainDetailButtons .btnPlay {
+    border-radius: var(--radius-s) !important;
+  }
+}
+
+/* ---------- 移动详情按钮居中 ----------
+   标题列和按钮行共用同一宽度，操作键在列内居中，避免被旧版窄屏规则推到左侧。 */
+@media (max-width: 45em) {
+  html.layout-mobile #itemDetailPage .mainDetailButtons {
+    justify-content: center !important;
+  }
+}
+
+/* ---------- 季页与集页封面几何修复 ----------
+   季页使用竖版海报，短标题会让旧外框塌成近方形。集页使用横版剧照，
+   旧定位会把封面贴到屏幕左边。两类详情页分别固定自己的比例与边距。 */
+@media (max-width: 45em) {
+  /* 季页保留完整 2:3 海报，外框和图片层一起从标题区底部向上延伸。 */
+  html.layout-mobile #itemDetailPage:has(.btnPlaystate[data-type="Series"], .btnPlaystate[data-type="Season"]) .detailImageContainer .portraitCard {
+    top: auto !important;
+    bottom: 0 !important;
+    width: var(--dt-cover) !important;
+    height: calc(var(--dt-cover) * 1.5) !important;
+    aspect-ratio: 2 / 3 !important;
+  }
+  html.layout-mobile #itemDetailPage:has(.btnPlaystate[data-type="Series"], .btnPlaystate[data-type="Season"]) .detailImageContainer .portraitCard > .cardBox {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+  }
+
+  /* 集页横版剧照与详情页左右留白统一，避免封面贴边或被压成旧尺寸。 */
+  html.layout-mobile #itemDetailPage:has(.btnPlaystate[data-type="Episode"]) .detailImageContainer .backdropCard {
+    left: var(--detail-gutter-mobile) !important;
+    top: 23.04px !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: var(--dt-cover) !important;
+    max-width: var(--dt-cover) !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+  html.layout-mobile #itemDetailPage:has(.btnPlaystate[data-type="Episode"]) .detailImageContainer .backdropCard > .cardBox {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+  }
 }
 
 /* ==== site logo ==== */
